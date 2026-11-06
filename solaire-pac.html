@@ -64,6 +64,15 @@ src="https://www.facebook.com/tr?id=1625681889142535&ev=PageView&noscript=1"
     margin:0 auto;
   }
   .hero h1 .accent{ color:#FACC15; }
+  .video-section{ max-width:720px; margin:0 auto 64px; padding:0 20px; text-align:center; }
+  .video-kicker{ font-size:12.5px; font-weight:700; letter-spacing:0.12em; color:var(--amber-text); margin:0 0 8px; }
+  .video-title{ font-size:clamp(22px, 3.4vw, 30px); font-weight:800; margin:0 0 22px; }
+  .hero-video{
+    position:relative; max-width:680px; margin:0 auto; aspect-ratio:16/9;
+    border-radius:14px; overflow:hidden; background:#000;
+    box-shadow:0 20px 50px -15px rgba(0,0,0,0.6);
+  }
+  .hero-video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
   .hero-sub{
     font-size:clamp(14px, 1.9vw, 17px);
     line-height:1.5;
@@ -175,9 +184,8 @@ src="https://www.facebook.com/tr?id=1625681889142535&ev=PageView&noscript=1"
 
 <section class="hero">
   <div class="hero-inner">
-    <div class="eyebrow-1">NOUVEAU TUNNEL DE VENTE SUR MESURE</div>
     <div class="eyebrow-2">DES LEADS EXCLUSIFS, PRÉQUALIFIÉS À L'AVANCE</div>
-    <h1>Ajoutez <span class="accent">3 à 7 installations</span> en plus chaque mois pour votre société de panneaux solaires, PAC ou bornes de recharge</h1>
+    <h1>Ajoutez <span class="accent">3 à 7 installations&nbsp;/&nbsp;mois</span> pour votre société de panneaux solaires, PAC ou bornes de recharge</h1>
   </div>
 </section>
 
@@ -283,6 +291,14 @@ src="https://www.facebook.com/tr?id=1625681889142535&ev=PageView&noscript=1"
 
   </div>
 </div>
+
+<section class="video-section">
+  <p class="video-kicker">TÉMOIGNAGE CLIENT</p>
+  <h2 class="video-title">Ce qu'en dit un installateur qui travaille avec nous</h2>
+  <div class="hero-video">
+    <iframe src="https://www.youtube.com/embed/zg6fyGuSwew?rel=0" title="Témoignage client" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </div>
+</section>
 
 <footer>
   Aucune carte bancaire requise pour réserver l'appel. Réponse sous 24h ouvrées.
