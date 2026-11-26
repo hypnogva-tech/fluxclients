@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flux · Combien de chantiers pouvez-vous ajouter ?</title>
+<meta name="description" content="Estimez en 1 minute combien de chantiers supplémentaires la publicité peut vous apporter chaque mois en Suisse romande.">
+<!-- Meta Pixel (Flux) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1625681889142535');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1625681889142535&ev=PageView&noscript=1"/></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--accent:#e0245e;--accent-2:#ff6a3d;--accent-dark:#b81c4c;--ink:#141414;--muted:#5b5560;--line:#e4dfe3;--soft:#fdeef3;--bg:#f5f3f0;--dark:#17101d;--err:#c62828}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  h1,h2,.q{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em}
+
+  /* ===== En-tête ===== */
+  .top{background:radial-gradient(90% 120% at 90% 100%,#3b1d6e 0%,transparent 60%),radial-gradient(80% 100% at 0% 0%,#5a1a33 0%,transparent 60%),var(--dark);color:#fff;padding:22px 20px 120px}
+  .top-in{max-width:900px;margin:0 auto}
+  .brand{font:900 1.7rem/1 Archivo,Inter,sans-serif;letter-spacing:-.06em;color:#fff;text-decoration:none}
+  .brand span{color:var(--accent)}
+  .eyebrow{margin-top:34px;text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:700;color:#ff8b9f}
+  .top h1{margin-top:12px;font-size:clamp(2.1rem,5.6vw,3.7rem);line-height:1.08;font-weight:900;max-width:800px;letter-spacing:-.035em}
+  .top h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .top p.lead{margin-top:14px;font-size:clamp(1rem,1.8vw,1.15rem);line-height:1.5;color:#e4dde8;max-width:640px}
+
+  /* ===== Carte du questionnaire ===== */
+  main{padding:0 14px 60px}
+  .sim{max-width:860px;margin:-80px auto 0;background:#fff;border-radius:20px;box-shadow:0 25px 60px -25px rgba(23,16,29,.45);padding:34px 28px 30px;position:relative}
+  .stepper{display:flex;justify-content:space-between;position:relative;max-width:620px;margin:0 auto 30px}
+  .stepper:before{content:"";position:absolute;top:17px;left:12%;right:12%;height:3px;background:var(--line)}
+  .stepper .bar{position:absolute;top:17px;left:12%;height:3px;background:var(--accent);width:0;transition:width .35s}
+  .sp{position:relative;z-index:1;flex:1;text-align:center}
+  .sp b{display:grid;place-items:center;width:36px;height:36px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid var(--line);color:#a49ca8;font:800 15px Archivo,sans-serif;transition:.25s}
+  .sp span{display:block;margin-top:7px;font-weight:700;font-size:12.5px;color:#a49ca8}
+  .sp.on b{border-color:var(--accent);color:var(--accent)}
+  .sp.done b{background:var(--accent);border-color:var(--accent);color:#fff}
+  .sp.on span,.sp.done span{color:var(--accent-dark)}
+
+  .step{display:none;animation:fade .25s}
+  .step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .q{font-weight:800;font-size:clamp(1.3rem,3vw,1.8rem);text-align:center;margin-bottom:8px;line-height:1.2}
+  .q-sub{text-align:center;color:var(--muted);font-size:15.5px;margin-bottom:24px;line-height:1.45}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:640px;margin:0 auto}
+  .cards.c3{grid-template-columns:repeat(3,1fr);max-width:720px}
+  .card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center;cursor:pointer;font-weight:700;font-size:15.5px;line-height:1.3;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:92px;user-select:none;transition:border-color .15s,background .15s,transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card.sel{border-color:var(--accent);background:var(--soft)}
+  .card small{font-weight:500;font-size:13px;color:var(--muted)}
+  .card .icw{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#fbf3f6 55%,#f6e6ed 100%);box-shadow:inset 0 0 0 1px #f0dbe4;transition:.15s}
+  .card .icw svg{width:50px;height:50px}
+  .card:hover .icw{transform:scale(1.06)}
+  .card.sel .icw{background:#fff;box-shadow:0 0 0 3px var(--accent)}
+  .hint{display:flex;align-items:center;gap:14px;max-width:640px;margin:20px auto 0;font-size:14px;color:var(--muted)}
+  .hint:before,.hint:after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .fields{max-width:580px;margin:0 auto}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .text{width:100%;background:#f6f3f5;border:2px solid transparent;border-radius:10px;padding:15px 16px;font:inherit;font-size:16px;color:var(--ink);margin-bottom:10px}
+  .text:focus{outline:0;border-color:var(--accent);background:#fff}
+  .err{color:var(--err);font-size:14.5px;margin:4px 0 6px;display:none;text-align:center}
+  .privacy{font-size:12.5px;color:#7a727e;margin-top:8px;line-height:1.45;text-align:center}
+  .privacy a{color:var(--accent-dark)}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+
+  .actions{max-width:640px;margin:26px auto 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .btn{font:700 16px Inter,sans-serif;border-radius:40px;padding:15px 28px;cursor:pointer;border:2px solid var(--accent);transition:.15s;white-space:nowrap}
+  .btn-back{background:#fff;color:var(--accent-dark)}
+  .btn-next{background:linear-gradient(90deg,var(--accent),#cb315f);color:#fff;margin-left:auto;border-color:transparent}
+  .btn-next:hover{filter:brightness(1.05)}
+  .btn-next:disabled{opacity:.55;cursor:wait}
+  .btn[hidden]{display:none}
+
+  .result{max-width:640px;margin:0 auto;text-align:center}
+  .result h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800}
+  .est{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 8px}
+  .est div{background:var(--soft);border-radius:14px;padding:18px 10px}
+  .est .lbl{font-size:14px;color:var(--muted);font-weight:600}
+  .est .big{font:900 clamp(1.5rem,4vw,2.2rem)/1.15 Archivo,sans-serif;color:var(--accent-dark);margin-top:6px}
+  .result small{display:block;font-size:12.5px;color:#7a727e;line-height:1.45;margin-top:8px}
+  .audit{margin-top:26px;text-align:left;background:#faf8f9;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .audit h3{font:800 1.15rem Archivo,sans-serif}
+  .audit h3 s{color:#9a929e;font-weight:600}
+  .audit ul{list-style:none;margin-top:10px}
+  .audit li{display:flex;gap:10px;margin:7px 0;font-size:15px;line-height:1.4}
+  .audit li:before{content:"✓";color:var(--accent);font-weight:900}
+  .call{margin-top:18px;background:var(--dark);color:#fff;border-radius:14px;padding:20px 22px;text-align:left;display:flex;gap:14px;align-items:flex-start}
+  .call .ic{flex:none;font-size:26px;line-height:1}
+  .call b{display:block;font:800 1.1rem Archivo,sans-serif;margin-bottom:4px}
+  .call p{font-size:15px;line-height:1.5;color:#e4dde8}
+  .msg{max-width:560px;margin:0 auto;text-align:center;font-size:16.5px;line-height:1.55}
+  .msg b{display:block;font:800 1.4rem Archivo,sans-serif;margin-bottom:8px}
+  .msg .fields{margin-top:18px}
+  .ok{color:#2e7d32;font-weight:600;margin-top:10px;display:none}
+
+  /* ===== Confiance ===== */
+  .scarcity{max-width:640px;margin:22px auto 0;text-align:center;font-size:13.5px;color:var(--muted)}
+  .scarcity b{color:var(--accent-dark)}
+
+  /* ===== Sections ===== */
+  html{scroll-behavior:smooth}
+  .sec{max-width:900px;margin:80px auto 0;padding:0 6px}
+  .kicker{text-align:center;text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:700;color:var(--accent);margin-bottom:10px}
+  .sec h2,.final h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;text-align:center;margin-bottom:28px;line-height:1.15}
+  .sec h3{font:800 1.08rem/1.3 Archivo,sans-serif;margin-bottom:6px}
+  .sec p{font-size:15.5px;line-height:1.55;color:#3a343d}
+  .sec-cta{text-align:center;margin-top:28px}
+  a.btn{display:inline-block;text-decoration:none}
+  .video-wrap{margin-bottom:22px}
+  .video-label{text-align:center;font-weight:700;margin-bottom:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pain{background:#fff;padding:24px;border-top:4px solid var(--accent);border-radius:4px}
+  .pain span{display:block;font:800 .9rem Archivo,sans-serif;color:var(--accent);margin-bottom:18px}
+  .how{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .how>div{background:#fff;border-radius:14px;padding:22px;position:relative;padding-left:72px}
+  .how b{position:absolute;left:20px;top:20px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font:900 1rem Archivo,sans-serif}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .compare .col{border-radius:14px;padding:24px}
+  .compare .bad{background:#fff;border:1px solid var(--line)}
+  .compare .good{background:var(--dark);color:#fff}
+  .compare .good h3{color:#fff}
+  .compare ul{list-style:none;margin-top:10px}
+  .compare li{display:flex;gap:10px;margin:10px 0;font-size:15px;line-height:1.4}
+  .compare .bad li:before{content:"✕";color:#9a929e;font-weight:900}
+  .compare .good li:before{content:"✓";color:#ff8b9f;font-weight:900}
+  .faq details{background:#fff;border-radius:12px;margin-bottom:10px;padding:0 20px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:16px;padding:18px 28px 18px 0;list-style:none;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";position:absolute;right:0;top:14px;font-size:24px;color:var(--accent);font-weight:400}
+  .faq details[open] summary:after{content:"−"}
+  .faq details p{padding:0 0 18px}
+  .final{max-width:900px;margin:60px auto 0;text-align:center;background:var(--dark);color:#fff;border-radius:20px;padding:44px 22px}
+  .final h2{color:#fff;margin-bottom:10px}
+  .final>p{color:#e4dde8;margin-bottom:22px}
+  .final .scarcity{color:#d2cbd7;margin-top:18px}
+  .final .scarcity b{color:#ff8b9f}
+  .video{position:relative;max-width:680px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .quote{background:#fff;border-top:4px solid var(--accent);padding:22px;border-radius:4px}
+  .quote p{font-size:16px;line-height:1.5}
+  .quote span{display:block;margin-top:12px;font-weight:700;font-size:14px;color:var(--muted)}
+
+  .bio{max-width:900px;margin:50px auto 0;display:flex;gap:18px;align-items:center;background:#fff;border-radius:16px;padding:22px}
+  .bio .av{flex:none;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font:900 1.5rem Archivo,sans-serif}
+  .bio p{font-size:15px;line-height:1.5;color:#3a343d}
+
+  footer{max-width:900px;margin:40px auto 0;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;padding:0 16px 40px}
+  footer a{color:var(--accent-dark)}
+
+  @media (max-width:700px){
+    .top{padding:18px 18px 100px}
+    .sim{padding:24px 16px 22px;margin-top:-70px}
+    .cards.c3{grid-template-columns:repeat(2,1fr)}
+    .card{min-height:80px;font-size:14.5px;padding:14px 8px}
+    .row2,.est,.quotes,.grid3,.how,.compare{grid-template-columns:1fr}
+    .sec{margin-top:60px}
+    .btn{padding:13px 20px;font-size:15px}
+    .sp span{font-size:11px}
+    .bio{flex-direction:column;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#">Flux<span>.</span></a>
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="titre"></h1>
+    <p class="lead" id="lead"></p>
+  </div>
+</header>
+
+<main>
+  <div class="sim" id="quiz">
+    <div class="stepper">
+      <div class="bar" id="stepbar"></div>
+      <div class="sp"><b>1</b><span>Activité</span></div>
+      <div class="sp"><b>2</b><span>Potentiel</span></div>
+      <div class="sp"><b>3</b><span>Coordonnées</span></div>
+      <div class="sp"><b>4</b><span>Estimation</span></div>
+    </div>
+
+    <!-- 1a : métier -->
+    <div class="step" data-name="metier" data-stage="1">
+      <div class="q" id="q-metier"></div>
+      <p class="q-sub">Plusieurs choix possibles. 1 minute pour estimer ce que la publicité peut vous apporter.</p>
+      <div class="cards c3" data-group="metier" data-multi="1" id="cards-metier"></div>
+      <div class="err" id="metier-err">Choisissez au moins une activité.</div>
+    </div>
+
+    <!-- 1b : volume -->
+    <div class="step" data-name="volume" data-stage="1">
+      <div class="q" id="q-volume"></div>
+      <p class="q-sub">Aujourd'hui, toutes sources confondues.</p>
+      <div class="cards" data-group="volume" id="cards-volume"></div>
+      <div class="hint">Cliquez sur votre choix</div>
+    </div>
+
+    <!-- 2a : panier moyen -->
+    <div class="step" data-name="panier" data-stage="2">
+      <div class="q" id="q-panier"></div>
+      <p class="q-sub">Une estimation suffit. Elle sert à calculer votre potentiel.</p>
+      <div class="cards" data-group="panier" id="cards-panier"></div>
+      <div class="hint">Cliquez sur votre choix</div>
+    </div>
+
+    <!-- 2b : budget -->
+    <div class="step" data-name="budget" data-stage="2">
+      <div class="q">Quel budget pouvez-vous investir en publicité chaque mois&nbsp;?</div>
+      <p class="q-sub">Budget de diffusion des annonces, hors honoraires.</p>
+      <div class="cards" data-group="budget" id="cards-budget"></div>
+      <div class="hint">Cliquez sur votre choix</div>
+    </div>
+
+    <!-- 2c : zone -->
+    <div class="step" data-name="zone" data-stage="2">
+      <div class="q">Dans quels cantons intervenez-vous&nbsp;?</div>
+      <p class="q-sub" id="q-zone-sub">Plusieurs choix possibles.</p>
+      <div class="cards c3" data-group="zone" data-multi="1">
+        <div class="card" data-value="GE">Genève</div>
+        <div class="card" data-value="VD">Vaud</div>
+        <div class="card" data-value="FR">Fribourg</div>
+        <div class="card" data-value="VS">Valais</div>
+        <div class="card" data-value="NE">Neuchâtel</div>
+        <div class="card" data-value="JU / Jura bernois">Jura / Jura bernois</div>
+      </div>
+      <div class="err" id="zone-err">Choisissez au moins un canton.</div>
+    </div>
+
+    <!-- 3 : coordonnées -->
+    <div class="step" data-name="contact" data-stage="3">
+      <div class="q">Bonne nouvelle, votre profil correspond&nbsp;!</div>
+      <p class="q-sub">Où vous envoyer votre estimation&nbsp;? Elle s'affiche juste après.</p>
+      <div class="fields">
+        <div class="row2">
+          <input class="text" id="prenom" placeholder="Prénom" autocomplete="given-name">
+          <input class="text" id="nom" placeholder="Nom" autocomplete="family-name">
+        </div>
+        <input class="text" id="entreprise" placeholder="Nom de l'entreprise" autocomplete="organization">
+        <div class="row2">
+          <input class="text" id="telephone" type="tel" placeholder="Téléphone" autocomplete="tel">
+          <input class="text" id="email" type="email" placeholder="E-mail professionnel" autocomplete="email">
+        </div>
+        <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="err" id="contact-err"></div>
+        <p class="privacy">🔒 En continuant, vous acceptez d'être recontacté par Flux au sujet de votre demande. Vos données ne sont jamais revendues. <a id="privacy-link" href="#" target="_blank" rel="noopener">Politique de confidentialité</a></p>
+      </div>
+    </div>
+
+    <!-- 4 : résultat + prise de RDV -->
+    <div class="step" data-name="resultat" data-stage="4">
+      <div class="result">
+        <h2><span id="res-prenom"></span>, voici votre potentiel estimé</h2>
+        <div class="est">
+          <div><div class="lbl" id="res-unite"></div><div class="big" id="res-chantiers"></div></div>
+          <div><div class="lbl">CA potentiel par mois</div><div class="big" id="res-ca"></div></div>
+        </div>
+        <small>Estimation indicative, calculée à partir de votre budget, de votre panier moyen et de moyennes observées en Suisse romande. Elle ne constitue pas une garantie de résultat : votre audit permet de l'affiner pour votre zone et votre offre.</small>
+
+        <div class="call">
+          <span class="ic">📞</span>
+          <div><b>Je vous appelle personnellement</b>
+          <p>Aujourd'hui, ou au plus tard le prochain jour ouvrable, au <span id="res-tel"></span>. On fixe ensemble le moment de votre audit.</p></div>
+        </div>
+        <div class="audit">
+          <h3>Votre Audit Croissance de 30 min : <s>490 CHF</s> offert</h3>
+          <ul>
+            <li>Le nombre de demandes que votre zone peut générer chaque mois</li>
+            <li>Les publicités que vos concurrents diffusent en ce moment</li>
+            <li>Le coût par client réaliste dans votre métier</li>
+            <li>Un plan de campagne concret, que vous travailliez avec moi ou non</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disqualifié -->
+    <div class="step" data-name="disq" data-stage="2">
+      <div class="msg">
+        <b>Pas encore le bon moment</b>
+        <span id="disq-txt"></span>
+        <div class="fields" id="disq-form">
+          <input class="text" id="disq-email" type="email" placeholder="Votre e-mail (facultatif)" autocomplete="email">
+          <button type="button" class="btn btn-next" id="disq-btn" style="width:100%;margin:0">Recevoir les conseils pub de votre métier</button>
+          <p class="privacy">1 e-mail par mois au maximum. Désinscription en un clic.</p>
+        </div>
+        <div class="ok" id="disq-ok">C'est noté, merci&nbsp;!</div>
+      </div>
+    </div>
+
+    <div class="actions" id="actions">
+      <button type="button" class="btn btn-back" id="prev">← Retour</button>
+      <button type="button" class="btn btn-next" id="next">Continuer →</button>
+    </div>
+    <p class="scarcity" id="scarcity"></p>
+  </div>
+
+  <!-- Preuves -->
+  <section class="sec" id="proof">
+    <div class="kicker">Résultats</div>
+    <h2>Même système, d'autres entreprises du bâtiment</h2>
+    <div class="video-wrap" id="proof-video" hidden>
+      <p class="video-label" id="proof-video-label"></p>
+      <div class="video"><iframe id="proof-iframe" title="Témoignage client" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+    <div class="quotes" id="proof-quotes"></div>
+    <div class="sec-cta"><a href="#quiz" class="btn btn-next">Estimer mon potentiel →</a></div>
+  </section>
+
+  <!-- Le constat -->
+  <section class="sec">
+    <div class="kicker">Le constat</div>
+    <h2>Un mois plein&nbsp;? Bonne nouvelle. Le suivant, vous ne savez pas…</h2>
+    <div class="grid3">
+      <div class="pain"><span>01</span><h3>Le bouche-à-oreille ne se commande pas</h3><p>Il apporte de belles affaires, mais impossible de prévoir quand arrivera la prochaine.</p></div>
+      <div class="pain"><span>02</span><h3>Les plateformes de devis vous mettent en concurrence</h3><p>La même demande est vendue à plusieurs entreprises. Le client choisit souvent le moins cher.</p></div>
+      <div class="pain"><span>03</span><h3>La pub sans méthode coûte cher</h3><p>Des clics, des curieux, des formulaires remplis par n'importe qui, et aucune idée de ce qui rapporte vraiment.</p></div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section class="sec">
+    <div class="kicker">La méthode</div>
+    <h2>Comment ça marche</h2>
+    <div class="how">
+      <div><b>1</b><h3>Audit offert de 30 min</h3><p>On regarde votre zone, vos concurrents et votre capacité. Je vous dis honnêtement si la publicité a du sens pour vous.</p></div>
+      <div><b>2</b><h3>Des campagnes sur mesure</h3><p>Vidéos, visuels et textes écrits pour <span data-txt="clients"></span>, diffusés sur Facebook et Instagram dans vos cantons.</p></div>
+      <div><b>3</b><h3>Seuls les vrais projets passent</h3><p>Des questions filtrent les demandes avant qu'elles vous arrivent&nbsp;: <span data-txt="filtre"></span>.</p></div>
+      <div><b>4</b><h3>Vous appelez, vous signez</h3><p>Les demandes arrivent directement chez vous. Vous me dites lesquelles deviennent des ventes, j'ajuste les campagnes.</p></div>
+    </div>
+  </section>
+
+  <!-- Comparaison -->
+  <section class="sec">
+    <div class="kicker">La différence</div>
+    <h2>Plateformes de devis ou demandes exclusives&nbsp;?</h2>
+    <div class="compare">
+      <div class="col bad">
+        <h3>Plateformes de devis</h3>
+        <ul>
+          <li>La demande est envoyée à plusieurs entreprises</li>
+          <li>Le prix devient le seul critère</li>
+          <li>Vous payez même les demandes perdues d'avance</li>
+          <li>Vous dépendez de la plateforme</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <h3>Avec Flux</h3>
+        <ul>
+          <li>Chaque demande est à vous, et à vous seul</li>
+          <li>Des prospects qui ont vu votre entreprise et vos réalisations</li>
+          <li>Des demandes filtrées avant de vous arriver</li>
+          <li><span data-txt="rareteCourte"></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <div class="kicker">Questions fréquentes</div>
+    <h2>Avant de faire votre demande, vous avez raison de poser des questions</h2>
+    <div class="faq">
+      <details><summary>J'ai déjà essayé la pub Facebook, sans résultat. Qu'est-ce qui change&nbsp;?</summary>
+        <p>La plupart des campagnes échouent pour deux raisons&nbsp;: des annonces qui parlent à tout le monde, et des formulaires qui laissent passer n'importe qui. Ici, les messages sont écrits pour <span data-txt="clients"></span>, les demandes sont filtrées, et on suit ensemble ce qui devient vraiment des ventes pour ajuster.</p></details>
+      <details><summary>Les demandes sont-elles partagées avec d'autres entreprises&nbsp;?</summary>
+        <p>Non. Chaque demande vous appartient. <span data-txt="rareteCourte"></span> : vous ne vous retrouvez jamais en concurrence avec un autre client de Flux.</p></details>
+      <details><summary>Combien ça coûte&nbsp;?</summary>
+        <p>Il y a deux parts&nbsp;: le budget de diffusion, payé directement à Meta (à partir de 1'000 CHF par mois), et mes honoraires, que je vous présente pendant l'audit selon votre zone et vos objectifs. L'audit, lui, est offert et sans engagement.</p></details>
+      <details><summary>Je n'ai pas le temps de gérer des campagnes.</summary>
+        <p>Vous n'avez rien à gérer. Je crée les annonces, je les diffuse et je les ajuste. Vous validez les annonces avant leur diffusion et vous me dites quelles demandes deviennent des ventes.</p></details>
+      <details><summary>Combien de temps avant les premières demandes&nbsp;?</summary>
+        <p>Les premières demandes arrivent en général peu après le lancement des campagnes. Il faut ensuite quelques semaines de données pour affiner le ciblage et faire baisser le coût par client.</p></details>
+      <details><summary>Je suis déjà plein en ce moment.</summary>
+        <p>C'est le meilleur moment pour préparer la suite&nbsp;: remplir les mois creux à l'avance, et pouvoir choisir vos chantiers plutôt que de prendre ce qui vient.</p></details>
+      <details><summary>Et si la publicité ne convient pas à mon entreprise&nbsp;?</summary>
+        <p>C'est justement le rôle de l'audit&nbsp;: vérifier avant tout investissement si votre zone, votre offre et votre capacité rendent la publicité rentable. Si ce n'est pas le cas, je vous le dis.</p></details>
+    </div>
+  </section>
+
+  <div class="bio">
+    <div class="av">S</div>
+    <p><b>Samy, fondateur de Flux.</b> Depuis 5 ans, j'aide les PME à trouver de nouveaux clients grâce à la publicité en ligne. Je pilote moi-même vos campagnes Facebook et Instagram, en français, en allemand ou en anglais, et je reste votre interlocuteur direct du début à la fin. Basé à Morges.</p>
+  </div>
+
+  <section class="final">
+    <h2>Combien de chantiers pourriez-vous ajouter chaque mois&nbsp;?</h2>
+    <p>1 minute pour le savoir. Votre estimation s'affiche tout de suite.</p>
+    <a href="#quiz" class="btn btn-next">Faire mon estimation →</a>
+    <p class="scarcity" data-txt-html="rarete"></p>
+  </section>
+</main>
+
+<footer>
+  Flux · Acquisition de clients par la publicité digitale · Rue de Couvaloup 11, 1110 Morges · <a href="mailto:contact@fluxclients.ch">contact@fluxclients.ch</a><br>
+  <a id="privacy-link-2" href="#" target="_blank" rel="noopener">Politique de confidentialité</a> · Aucune carte bancaire requise. Réponse sous 24h ouvrées.
+</footer>
+
+<script>
+(function(){
+  /* =====================================================================
+     RÉGLAGES — à adapter avant la mise en ligne
+     ===================================================================== */
+  const NICHE = 'fenetres';                 // 'fenetres' ou 'energie' : une page par niche
+  const WEBHOOK_URL = 'https://VOTRE-WEBHOOK-GHL';   // GHL : Automatisation > Workflow > déclencheur « Inbound Webhook »
+  const PRIVACY_URL = 'https://fluxclients.ch/confidentialite'; // à vérifier
+  const PIXEL_ID = '1625681889142535';      // doit être le même que dans l'en-tête de la page
+
+  // Hypothèses de l'estimation (CPL = coût par lead qualifié, en CHF ; conv = taux de signature)
+  const CONFIG = {
+    fenetres: {
+      eyebrow: 'Menuisiers et poseurs · Suisse romande',
+      titre: 'Vos prochains chantiers de <em>fenêtres, portes, volets et stores</em> ne devraient plus dépendre du <em>HASARD</em>.',
+      lead: 'Des propriétaires prêts à lancer leur projet vous contactent chaque mois. Des demandes exclusives, jamais partagées avec vos concurrents.',
+      qMetier: 'Quelles sont vos activités&nbsp;?',
+      metiers: [{l:'Fenêtres', ic:'fenetre'}, {l:'Portes', ic:'porte'}, {l:'Volets', ic:'volet'}, {l:'Stores', ic:'store'}],
+      qVolume: 'Combien de chantiers réalisez-vous par mois&nbsp;?',
+      volumes: [{l:'Moins de 3', ok:false}, {l:'3 à 8', ok:true}, {l:'8 à 20', ok:true}, {l:'Plus de 20', ok:true}],
+      volumeMin: 'au moins 3 chantiers par mois',
+      qPanier: 'Montant moyen d\'un chantier&nbsp;:',
+      paniers: [{l:'Moins de 5\'000 CHF', v:4000}, {l:'5\'000 à 15\'000 CHF', v:10000}, {l:'15\'000 à 30\'000 CHF', v:22000}, {l:'Plus de 30\'000 CHF', v:35000}],
+      unite: 'Chantiers en plus par mois',
+      cpl: 105, conv: 0.15,
+      rarete: 'Je travaille avec <b>un seul menuisier par région</b>, pour que vos demandes restent exclusives.',
+      rareteCourte: 'Un seul menuisier par région',
+      clients: 'les propriétaires qui veulent changer leurs fenêtres, leurs portes ou leurs volets',
+      filtre: 'propriétaire du logement, type de travaux, nombre de fenêtres, délai du projet',
+      preuve: {
+        video: 'https://www.youtube.com/embed/zg6fyGuSwew?rel=0',
+        videoLabel: 'Un installateur solaire romand raconte comment il a ajouté 3 à 7 chantiers par mois',
+        citations: [
+          {t:'Un mandat de 6\'000 CHF signé, deux autres en discussion.', a:'Louis · peintre à Renens'},
+          {t:'Une rénovation de façade d\'environ 9\'500 CHF, d\'autres projets en cours.', a:'Muhamadin · peintre'}
+        ]
+      }
+    },
+    energie: {
+      eyebrow: 'Solaire · PAC · bornes · Suisse romande',
+      titre: 'Vos prochaines installations ne devraient plus dépendre du <em>HASARD</em>.',
+      lead: 'Un installateur solaire romand ajoute 3 à 7 installations par mois avec des leads exclusifs, préqualifiés, jamais partagés avec 3 concurrents comme sur les plateformes de devis.',
+      qMetier: 'Quelles sont vos activités&nbsp;?',
+      metiers: [{l:'Photovoltaïque', ic:'pv'}, {l:'Pompes à chaleur', ic:'pac'}, {l:'Bornes de recharge', ic:'borne'}, {l:'Isolation', ic:'isolation'}, {l:'Climatisation', ic:'clim'}],
+      qVolume: 'Combien d\'installations faites-vous par mois&nbsp;?',
+      volumes: [{l:'Moins de 3', ok:false}, {l:'3 à 10', ok:false}, {l:'10 à 30', ok:true}, {l:'Plus de 30', ok:true}],
+      volumeMin: 'au moins 10 installations par mois',
+      qPanier: 'Montant moyen d\'une installation&nbsp;:',
+      paniers: [{l:'Moins de 10\'000 CHF', v:7000}, {l:'10\'000 à 25\'000 CHF', v:17000}, {l:'25\'000 à 40\'000 CHF', v:32000}, {l:'Plus de 40\'000 CHF', v:45000}],
+      unite: 'Installations en plus par mois',
+      cpl: 80, conv: 0.15,
+      rarete: 'Je travaille avec <b>un seul installateur par région</b>, pour que vos leads restent exclusifs.',
+      rareteCourte: 'Un seul installateur par région',
+      clients: 'les propriétaires qui veulent passer au solaire, changer de chauffage ou installer une borne',
+      filtre: 'propriétaire du logement, type de projet, facture d\'électricité, délai',
+      preuve: {
+        video: 'https://www.youtube.com/embed/zg6fyGuSwew?rel=0',
+        videoLabel: 'Un installateur solaire romand raconte comment il a ajouté 3 à 7 installations par mois',
+        citations: [
+          {t:'Un mandat de 6\'000 CHF signé, deux autres en discussion.', a:'Louis · peintre à Renens'},
+          {t:'Une rénovation de façade d\'environ 9\'500 CHF, d\'autres projets en cours.', a:'Muhamadin · peintre'}
+        ]
+      }
+    }
+  };
+  // Tranches de budget pub mensuel : 'mid' sert au calcul
+  const BUDGETS = [
+    {l:'Pas de budget pour l\'instant', ok:false},
+    {l:'Moins de 1\'000 CHF', ok:false},
+    {l:'1\'000 à 3\'000 CHF', ok:true, mid:2000},
+    {l:'Plus de 3\'000 CHF', ok:true, mid:4500}
+  ];
+  /* ===================================================================== */
+
+  const C = CONFIG[NICHE];
+  const $ = id => document.getElementById(id);
+  const pageLoad = Date.now();
+  const track = (type, name, p, o) => { if (typeof fbq === 'function') fbq(type, name, p || {}, o || {}); };
+  const fmt = n => Math.round(n).toLocaleString('de-CH').replace(/[’,]/g, "'");
+
+  // ---------- Textes de la niche ----------
+  $('eyebrow').textContent = C.eyebrow;
+  $('titre').innerHTML = C.titre;
+  $('lead').textContent = C.lead;
+  $('q-metier').innerHTML = C.qMetier;
+  $('q-volume').innerHTML = C.qVolume;
+  $('q-panier').innerHTML = C.qPanier;
+  $('scarcity').innerHTML = C.rarete;
+  $('privacy-link').href = $('privacy-link-2').href = PRIVACY_URL;
+  $('res-unite').textContent = C.unite;
+
+  // Illustrations des métiers (SVG, couleurs Flux)
+  const S = 'fill="none" stroke="#17101d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  const ICONS = {
+    fenetre: '<rect x="12" y="8" width="40" height="46" rx="3" fill="#e9f1fb"/><path d="M14 31h36M32 10v42" stroke="#9fc0e6" stroke-width="2"/><path d="M18 22l8-8M36 40l9-9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="12" y="8" width="40" height="46" rx="3" ' + S + '/><path d="M32 8v46M12 31h40" ' + S + '/><path d="M8 58h48" ' + S + '/><circle cx="36" cy="34" r="2" fill="#e0245e"/>',
+    porte: '<rect x="16" y="6" width="32" height="52" rx="3" fill="#fde3ec"/><rect x="22" y="12" width="20" height="16" rx="2" fill="#e9f1fb" stroke="#17101d" stroke-width="2.5"/><rect x="22" y="34" width="20" height="16" rx="2" fill="#fff" stroke="#17101d" stroke-width="2.5"/><rect x="16" y="6" width="32" height="52" rx="3" ' + S + '/><circle cx="41" cy="31" r="2.6" fill="#e0245e"/><path d="M10 58h44" ' + S + '/>',
+    volet: '<rect x="22" y="12" width="20" height="40" rx="2" fill="#e9f1fb"/><rect x="22" y="12" width="20" height="40" rx="2" ' + S + '/><path d="M32 12v40" stroke="#17101d" stroke-width="2"/><rect x="6" y="10" width="14" height="44" rx="2" fill="#fde3ec"/><rect x="44" y="10" width="14" height="44" rx="2" fill="#fde3ec"/><path d="M8 17h10M8 24h10M8 31h10M8 38h10M8 45h10M46 17h10M46 24h10M46 31h10M46 38h10M46 45h10" stroke="#e0245e" stroke-width="2.2" stroke-linecap="round"/><rect x="6" y="10" width="14" height="44" rx="2" ' + S + '/><rect x="44" y="10" width="14" height="44" rx="2" ' + S + '/>',
+    store: '<rect x="12" y="10" width="40" height="44" rx="3" fill="#e9f1fb"/><rect x="12" y="10" width="40" height="30" fill="#fde3ec"/><path d="M14 15h36M14 20h36M14 25h36M14 30h36M14 35h36" stroke="#e0245e" stroke-width="2.4" stroke-linecap="round"/><path d="M12 40h40" stroke="#17101d" stroke-width="3"/><rect x="12" y="10" width="40" height="44" rx="3" ' + S + '/><path d="M8 8h48" ' + S + '/><path d="M46 40v6" stroke="#17101d" stroke-width="2"/><circle cx="46" cy="48" r="2" fill="#17101d"/>',
+    pv: '<circle cx="50" cy="12" r="6" fill="#ffb02e"/><path d="M8 50l8-26h36l-8 26z" fill="#e9f1fb"/><path d="M12 37h36M22 24l-4 26M34 24l-2 26M46 24l-4 26" stroke="#5a8fd0" stroke-width="2"/><path d="M8 50l8-26h36l-8 26z" ' + S + '/><path d="M28 50v8M20 58h16" ' + S + '/>',
+    pac: '<rect x="8" y="16" width="48" height="34" rx="4" fill="#e9f1fb"/><circle cx="26" cy="33" r="11" fill="#fff" stroke="#17101d" stroke-width="3"/><path d="M26 33c0-6 5-7 5-7M26 33c5 3 4 8 4 8M26 33c-5 3-9 0-9 0" stroke="#e0245e" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M42 25h8M42 32h8M42 39h8" ' + S + '/><rect x="8" y="16" width="48" height="34" rx="4" ' + S + '/><path d="M14 50v6M50 50v6" ' + S + '/>',
+    borne: '<rect x="18" y="6" width="22" height="50" rx="4" fill="#fde3ec"/><rect x="23" y="12" width="12" height="9" rx="2" fill="#e9f1fb" stroke="#17101d" stroke-width="2.5"/><path d="M31 27l-5 9h6l-4 8 9-11h-6l3-6z" fill="#e0245e"/><rect x="18" y="6" width="22" height="50" rx="4" ' + S + '/><path d="M40 22h6a4 4 0 0 1 4 4v16a4 4 0 0 0 4 4" ' + S + '/><path d="M12 58h34" ' + S + '/>',
+    isolation: '<path d="M10 30 32 12l22 18v24a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#e9f1fb"/><path d="M16 34h32v18H16z" fill="#fde3ec"/><path d="M16 38c4 0 4 4 8 4s4-4 8-4 4 4 8 4 4-4 8-4M16 46c4 0 4 4 8 4s4-4 8-4 4 4 8 4 4-4 8-4" stroke="#e0245e" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 32 32 11l26 21" ' + S + '/><path d="M12 30v24a3 3 0 0 0 3 3h34a3 3 0 0 0 3-3V30" ' + S + '/>',
+    clim: '<rect x="6" y="12" width="52" height="20" rx="4" fill="#e9f1fb"/><path d="M12 26h40" stroke="#17101d" stroke-width="2"/><rect x="6" y="12" width="52" height="20" rx="4" ' + S + '/><circle cx="50" cy="19" r="2" fill="#e0245e"/><path d="M18 38c-2 4 2 6 0 10M32 38c-2 4 2 6 0 10M46 38c-2 4 2 6 0 10" stroke="#5a8fd0" stroke-width="3" fill="none" stroke-linecap="round"/>'
+  };
+
+  function fillCards(id, items){
+    const box = $(id);
+    items.forEach((it, k) => {
+      const d = document.createElement('div');
+      d.className = 'card';
+      if (it.ic && ICONS[it.ic]) d.innerHTML = '<span class="icw"><svg viewBox="0 0 64 64" aria-hidden="true">' + ICONS[it.ic] + '</svg></span>';
+      d.appendChild(document.createTextNode(typeof it === 'string' ? it : it.l));
+      d.dataset.value = typeof it === 'string' ? it : it.l;
+      d.dataset.k = k;
+      box.appendChild(d);
+    });
+  }
+  fillCards('cards-metier', C.metiers);
+  if (C.metiers.length % 2 === 0) $('cards-metier').classList.remove('c3');
+  fillCards('cards-volume', C.volumes);
+  fillCards('cards-panier', C.paniers);
+  fillCards('cards-budget', BUDGETS);
+
+  // Textes des sections
+  document.querySelectorAll('[data-txt]').forEach(el => el.textContent = C[el.dataset.txt]);
+  document.querySelectorAll('[data-txt-html]').forEach(el => el.innerHTML = C[el.dataset.txtHtml]);
+
+  // Preuves : vidéo puis citations
+  if (C.preuve.video) {
+    $('proof-video').hidden = false;
+    $('proof-video-label').textContent = C.preuve.videoLabel;
+    $('proof-iframe').src = C.preuve.video;
+  }
+  (C.preuve.citations || []).forEach(c => {
+    const q = document.createElement('div'); q.className = 'quote';
+    const p = document.createElement('p'); p.textContent = '« ' + c.t + ' »';
+    const s = document.createElement('span'); s.textContent = c.a;
+    q.append(p, s); $('proof-quotes').appendChild(q);
+  });
+
+  // ---------- Paramètres de campagne (gardés pendant la visite) ----------
+  const UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','campaign_id','adset_id','ad_id','placement','fbclid'];
+  const utm = {}, params = new URLSearchParams(location.search);
+  UTM_KEYS.forEach(k => {
+    let v = params.get(k);
+    if (v) { try { sessionStorage.setItem(k, v); } catch(e){} } else { try { v = sessionStorage.getItem(k); } catch(e){} }
+    utm[k] = v || '';
+  });
+
+  // ---------- Navigation ----------
+  const steps = [...document.querySelectorAll('.step')];
+  const idx = n => steps.findIndex(s => s.dataset.name === n);
+  const AUTO = ['volume','panier','budget'];
+  const data = { zone: [], metiers: [] };
+  let i = 0, started = false, history = [];
+
+  function show(n, back){
+    if (!back && steps[i] && n !== i) history.push(i);
+    steps.forEach((s, k) => s.classList.toggle('active', k === n)); i = n;
+    const name = steps[n].dataset.name, stage = +steps[n].dataset.stage;
+    const fin = name === 'resultat' || name === 'disq';
+    $('actions').style.display = fin ? 'none' : 'flex';
+    $('prev').hidden = n === 0;
+    $('next').hidden = AUTO.includes(name);
+    $('next').textContent = name === 'contact' ? 'Voir mon estimation →' : 'Continuer →';
+    $('scarcity').style.display = fin ? 'none' : 'block';
+    document.querySelectorAll('.sp').forEach((sp, k) => {
+      sp.classList.toggle('done', k + 1 < stage || name === 'resultat');
+      sp.classList.toggle('on', k + 1 === stage && name !== 'resultat');
+    });
+    $('stepbar').style.width = ((Math.min(stage, 4) - 1) / 3 * 76) + '%';
+    if (n > 0) $('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function disqualify(reason){
+    data.raison = reason;
+    $('disq-txt').textContent = reason === 'volume'
+      ? 'Mon système est pensé pour les entreprises qui réalisent ' + C.volumeMin + ' : c\'est le volume nécessaire pour rentabiliser la mise en place. Si votre activité évolue, revenez faire la demande.'
+      : 'Je travaille avec des entreprises qui peuvent investir au moins 1\'000 CHF par mois en diffusion : en dessous, les campagnes n\'ont pas assez de données pour s\'optimiser. Si votre budget évolue, revenez faire la demande.';
+    track('trackCustom', 'QuizDisqualifie', { raison: reason, niche: NICHE });
+    setTimeout(() => show(idx('disq')), 220);
+  }
+
+  // Cartes à choix unique
+  document.querySelectorAll('.cards[data-group]:not([data-multi])').forEach(box => {
+    box.addEventListener('click', e => {
+      const c = e.target.closest('.card'); if (!c) return;
+      const g = box.dataset.group, k = +c.dataset.k;
+      box.querySelectorAll('.card').forEach(x => x.classList.toggle('sel', x === c));
+      data[g] = c.dataset.value;
+      if (!started) { started = true; track('trackCustom', 'QuizStart', { niche: NICHE }); }
+      track('trackCustom', 'QuizEtape', { etape: i + 1, question: g });
+      if (g === 'volume' && !C.volumes[k].ok) return disqualify('volume');
+      if (g === 'panier') data.panierValeur = C.paniers[k].v;
+      if (g === 'budget') {
+        if (!BUDGETS[k].ok) return disqualify('budget');
+        data.budgetMid = BUDGETS[k].mid;
+      }
+      setTimeout(() => show(i + 1), 220);
+    });
+  });
+
+  // Activités (plusieurs choix)
+  const metierCards = [...document.querySelectorAll('#cards-metier .card')];
+  metierCards.forEach(c => c.addEventListener('click', () => {
+    c.classList.toggle('sel'); $('metier-err').style.display = 'none';
+    if (!started) { started = true; track('trackCustom', 'QuizStart', { niche: NICHE }); }
+  }));
+
+  // Cantons (plusieurs choix)
+  const zoneCards = [...document.querySelectorAll('[data-group="zone"] .card')];
+  zoneCards.forEach(c => c.addEventListener('click', () => { c.classList.toggle('sel'); $('zone-err').style.display = 'none'; }));
+
+  // ---------- Validation des coordonnées ----------
+  const REGEX_NOM = /^[A-Za-zÀ-ÿĀ-žʼ'’ -]{2,60}$/;
+  const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const JETABLES = ['mailinator.com','yopmail.com','guerrillamail.com','tempmail.com'];
+  function nettoyerTel(t){
+    t = t.replace(/[\s.\-()\/]/g, '');
+    if (t.startsWith('+41')) t = '0' + t.slice(3); else if (t.startsWith('0041')) t = '0' + t.slice(4);
+    if (/^\d{9}$/.test(t)) t = '0' + t;
+    return t;
+  }
+  function validerContact(){
+    const prenom = $('prenom').value.trim(), nom = $('nom').value.trim(), entreprise = $('entreprise').value.trim();
+    const tel = nettoyerTel($('telephone').value.trim()), email = $('email').value.trim();
+    let msg = '';
+    if (!prenom || !nom || !entreprise || !tel || !email) msg = 'Merci de remplir tous les champs.';
+    else if (!REGEX_NOM.test(prenom) || !REGEX_NOM.test(nom)) msg = 'Merci de saisir un prénom et un nom valides.';
+    else if (!/^0\d{9}$/.test(tel)) msg = 'Merci de vérifier votre numéro (ex : 079 123 45 67).';
+    else if (!REGEX_EMAIL.test(email)) msg = 'Merci de saisir une adresse e-mail valide.';
+    else if (JETABLES.includes(email.split('@')[1].toLowerCase())) msg = 'Merci de saisir une adresse e-mail valide.';
+    $('contact-err').textContent = msg; $('contact-err').style.display = msg ? 'block' : 'none';
+    if (msg) return false;
+    Object.assign(data, { prenom, nom, entreprise, telephone: tel, email });
+    return true;
+  }
+
+  // ---------- Estimation ----------
+  function estimer(){
+    const centre = data.budgetMid / C.cpl * C.conv;
+    const min = Math.max(1, Math.floor(centre * 0.6)), max = Math.max(min + 1, Math.ceil(centre * 1.3));
+    data.estimation = min + ' à ' + max;
+    $('res-chantiers').textContent = min + ' à ' + max;
+    $('res-ca').textContent = 'CHF ' + fmt(min * data.panierValeur) + ' à ' + fmt(max * data.panierValeur);
+  }
+
+  // ---------- Envoi au CRM ----------
+  function tagSource(){
+    if (utm.utm_source || utm.utm_campaign) {
+      const src = /^(fb|facebook|ig|instagram|meta)$/i.test(utm.utm_source) ? 'Facebook' : (utm.utm_source || 'Inconnu');
+      return [src, utm.utm_campaign, utm.utm_term, utm.utm_content].filter(Boolean).join(' | ');
+    }
+    return utm.fbclid ? 'Facebook (sans paramètres)' : 'Direct / inconnu';
+  }
+  async function envoyer(extra){
+    let date;
+    try { date = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Zurich' }); } catch(e) { date = new Date().toISOString(); }
+    const payload = Object.assign({
+      niche: NICHE, metier: data.metier || '', volume: data.volume || '', panier: data.panier || '',
+      budget: data.budget || '', cantons: data.zone.join(', '), estimation: data.estimation || '',
+      first_name: data.prenom || '', last_name: data.nom || '', company_name: data.entreprise || '',
+      phone: data.telephone ? '+41' + data.telephone.slice(1) : '', email: data.email || '',
+      tags: 'flux-' + NICHE + ', ' + (data.qualifieTag || 'lead qualifié'),
+      source: 'flux-' + NICHE, page: location.origin + location.pathname, date, tag: tagSource()
+    }, extra);
+    UTM_KEYS.forEach(k => payload[k] = utm[k]);
+    try {
+      await fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(payload).toString(), keepalive: true });
+    } catch(e) { console.error('Envoi du lead impossible :', e); }
+  }
+
+  // ---------- Boutons ----------
+  $('next').onclick = async () => {
+    const name = steps[i].dataset.name;
+    if (name === 'metier') {
+      data.metiers = metierCards.filter(c => c.classList.contains('sel')).map(c => c.dataset.value);
+      if (!data.metiers.length) { $('metier-err').style.display = 'block'; return; }
+      data.metier = data.metiers.join(', ');
+      track('trackCustom', 'QuizEtape', { etape: i + 1, question: 'metier' });
+      show(idx('volume')); return;
+    }
+    if (name === 'zone') {
+      data.zone = zoneCards.filter(c => c.classList.contains('sel')).map(c => c.dataset.value);
+      if (!data.zone.length) { $('zone-err').style.display = 'block'; return; }
+      track('trackCustom', 'QuizEtape', { etape: i + 1, question: 'zone' });
+      show(idx('contact')); return;
+    }
+    if (name === 'contact') {
+      if (!validerContact()) return;
+      if ($('website').value || Date.now() - pageLoad < 5000) return;   // anti-robot
+      $('next').disabled = true; $('next').textContent = 'Un instant…';
+      estimer();
+      data.eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      await envoyer({ qualifie: 'oui', statut: 'Lead qualifié', event_id: data.eventId });
+      // Correspondance avancée : le pixel chiffre ces données avant de les envoyer à Meta
+      if (typeof fbq === 'function') fbq('init', PIXEL_ID, {
+        em: data.email.toLowerCase(), ph: '41' + data.telephone.slice(1),
+        fn: data.prenom.toLowerCase(), ln: data.nom.toLowerCase(), country: 'ch'
+      });
+      track('track', 'Lead', { content_name: 'flux-' + NICHE }, { eventID: data.eventId });
+      $('next').disabled = false;
+      $('res-prenom').textContent = data.prenom;
+      $('res-tel').textContent = data.telephone.replace(/^(\d{3})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3 $4');
+      show(idx('resultat'));
+      return;
+    }
+    show(i + 1);
+  };
+  $('prev').onclick = () => { if (history.length) show(history.pop(), true); };
+
+  // Disqualifiés : e-mail facultatif, sans événement Lead
+  $('disq-btn').onclick = async () => {
+    const email = $('disq-email').value.trim();
+    if (!REGEX_EMAIL.test(email)) { $('disq-email').focus(); return; }
+    data.email = email; data.qualifieTag = 'disqualifié';
+    await envoyer({ qualifie: 'non', statut: 'Disqualifié (' + data.raison + ')' });
+    $('disq-form').style.display = 'none'; $('disq-ok').style.display = 'block';
+  };
+
+  document.querySelectorAll('.text').forEach(inp => inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && inp.id !== 'disq-email') { e.preventDefault(); $('next').click(); }
+  }));
+  show(0);
+})();
+</script>
+</body>
+</html>
