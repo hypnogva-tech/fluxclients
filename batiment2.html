@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flux · Entreprises du bâtiment en Suisse romande</title>
+<meta name="description" content="Pour les entreprises du bâtiment en Suisse romande : des leads pré-qualifiés, avec un vrai projet à court terme, qui attendent votre appel.">
+<!-- Meta Pixel (Flux) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1625681889142535');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1625681889142535&ev=PageView&noscript=1"/></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--accent:#e0245e;--accent-2:#ff6a3d;--accent-dark:#b81c4c;--ink:#141414;--muted:#5b5560;--line:#e4dfe3;--soft:#fdeef3;--bg:#f5f3f0;--dark:#17101d;--err:#c62828}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  h1,h2,.q{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em}
+
+  /* ===== En-tête ===== */
+  .top{background:#fff;color:var(--ink);padding:22px 20px 120px;border-bottom:1px solid var(--line)}
+  .top-in{max-width:900px;margin:0 auto}
+  .brand{font:900 1.7rem/1 Archivo,Inter,sans-serif;letter-spacing:-.06em;color:var(--ink);text-decoration:none}
+  .brand span{color:var(--accent)}
+  .eyebrow{margin-top:34px;text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:700;color:var(--accent)}
+  .top h1{margin-top:12px;font-size:clamp(2.1rem,5.6vw,3.7rem);line-height:1.08;font-weight:900;max-width:800px;letter-spacing:-.035em}
+  .top h1 em.rot{display:inline-block;transition:opacity .3s ease,transform .3s ease}
+  .top h1 em.rot.out{opacity:0;transform:translateY(-8px)}
+  .top h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .trustline{list-style:none;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .trustline li{font-size:14px;font-weight:600;color:var(--ink);display:flex;gap:7px;align-items:center}
+  .trustline li:before{content:"✓";color:var(--accent);font-weight:900}
+  .top p.lead{margin-top:14px;font-size:clamp(1rem,1.8vw,1.15rem);line-height:1.5;color:var(--muted);max-width:640px}
+
+  /* ===== Carte du questionnaire ===== */
+  main{padding:0 14px 60px}
+  .sim{max-width:860px;margin:-80px auto 0;background:var(--dark);color:#fff;border-radius:20px;border:1px solid #2e2433;box-shadow:0 25px 60px -25px rgba(23,16,29,.35);padding:34px 28px 30px;position:relative}
+  .stepper{display:flex;justify-content:space-between;position:relative;max-width:620px;margin:0 auto 30px}
+  .stepper:before{content:"";position:absolute;top:17px;left:12%;right:12%;height:3px;background:#3a2f40}
+  .stepper .bar{position:absolute;top:17px;left:12%;height:3px;background:var(--accent);width:0;transition:width .35s}
+  .sp{position:relative;z-index:1;flex:1;text-align:center}
+  .sp b{display:grid;place-items:center;width:36px;height:36px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid var(--line);color:#a49ca8;font:800 15px Archivo,sans-serif;transition:.25s}
+  .sp span{display:block;margin-top:7px;font-weight:700;font-size:12.5px;color:#a49ca8}
+  .sp.on b{border-color:var(--accent);color:var(--accent)}
+  .sp.done b{background:var(--accent);border-color:var(--accent);color:#fff}
+  .sp.on span,.sp.done span{color:var(--accent-dark)}
+
+  /* Simulateur sur fond sombre */
+  .sim .q,.sim .result h2,.sim .msg b{color:#fff}
+  .sim .q-sub,.sim .hint,.sim .msg,.sim .result>small,.sim .privacy{color:#cfc6d4}
+  .sim .privacy a{color:#ff8b9f}
+  .sim .err{color:#ff8a80}
+  .sim .sp b{background:var(--dark);border-color:#4a3e50;color:#a99fae}
+  .sim .sp span{color:#a99fae}
+  .sim .sp.on b{border-color:var(--accent);color:#fff}
+  .sim .sp.done b{background:var(--accent);border-color:var(--accent);color:#fff}
+  .sim .audit,.sim .est>div{color:var(--ink)}
+  .sim .sp.on span,.sim .sp.done span{color:#ff8b9f}
+  .sim .scarcity{color:#cfc6d4}
+  .sim .scarcity b{color:#ff8b9f}
+  .sim .call{background:#2a2030;border:1px solid #3a2f40}
+  .sim .ok{color:#7ddc8a}
+  .step{display:none;animation:fade .25s}
+  .step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .q{font-weight:800;font-size:clamp(1.3rem,3vw,1.8rem);text-align:center;margin-bottom:8px;line-height:1.2}
+  .q-sub{text-align:center;color:var(--muted);font-size:15.5px;margin-bottom:24px;line-height:1.45}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:640px;margin:0 auto}
+  .cards.c3{grid-template-columns:repeat(3,1fr);max-width:720px}
+  .card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center;cursor:pointer;font-weight:700;font-size:15.5px;line-height:1.3;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:92px;user-select:none;transition:border-color .15s,background .15s,transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card.sel{border-color:var(--accent);background:#fff;box-shadow:0 6px 18px -8px rgba(224,36,94,.45)}
+  .card small{font-weight:500;font-size:13px;color:var(--muted)}
+  .card .icw{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#fbf3f6 55%,#f6e6ed 100%);box-shadow:inset 0 0 0 1px #f0dbe4;transition:.15s}
+  .card .icw svg{width:50px;height:50px}
+  .card:hover .icw{transform:scale(1.06)}
+  .card.sel .icw{background:#fff;box-shadow:0 0 0 3px var(--accent)}
+  .hint{display:flex;align-items:center;gap:14px;max-width:640px;margin:20px auto 0;font-size:14px;color:var(--muted)}
+  .hint:before,.hint:after{content:"";flex:1;height:1px;background:#3a2f40}
+
+  .fields{max-width:580px;margin:0 auto}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .text{width:100%;background:#fff;border:2px solid #fff;border-radius:10px;padding:15px 16px;font:inherit;font-size:16px;color:var(--ink);margin-bottom:10px}
+  .text:focus{outline:0;border-color:var(--accent);background:#fff}
+  .err{color:var(--err);font-size:14.5px;margin:4px 0 6px;display:none;text-align:center}
+  .privacy{font-size:12.5px;color:#7a727e;margin-top:8px;line-height:1.45;text-align:center}
+  .privacy a{color:var(--accent-dark)}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+
+  .actions{max-width:640px;margin:26px auto 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .btn{font:700 16px Inter,sans-serif;border-radius:40px;padding:15px 28px;cursor:pointer;border:2px solid var(--accent);transition:.15s;white-space:nowrap}
+  .btn-back{background:#fff;color:var(--accent-dark)}
+  .btn-next{background:linear-gradient(90deg,var(--accent),#cb315f);color:#fff;margin-left:auto;border-color:transparent}
+  .btn-next:hover{filter:brightness(1.05)}
+  .btn-next:disabled{opacity:.55;cursor:wait}
+  .btn[hidden]{display:none}
+
+  .result{max-width:640px;margin:0 auto;text-align:center}
+  .result h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800}
+  .est{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 8px}
+  .est>div{background:#fff;border-radius:14px;padding:18px 10px}
+  .est .lbl{font-size:14px;color:var(--muted);font-weight:600}
+  .est .big{font:900 clamp(1.5rem,4vw,2.2rem)/1.15 Archivo,sans-serif;color:var(--accent-dark);margin-top:6px}
+  .result small{display:block;font-size:12.5px;color:#7a727e;line-height:1.45;margin-top:8px}
+  .audit{margin-top:26px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .audit h3{font:800 1.15rem Archivo,sans-serif}
+  .audit h3 s{color:#9a929e;font-weight:600}
+  .audit ul{list-style:none;margin-top:10px}
+  .audit li{display:flex;gap:10px;margin:7px 0;font-size:15px;line-height:1.4}
+  .audit li:before{content:"✓";color:var(--accent);font-weight:900}
+  .call{margin-top:18px;background:var(--dark);color:#fff;border-radius:14px;padding:20px 22px;text-align:left;display:flex;gap:14px;align-items:flex-start}
+  .call .ic{flex:none;font-size:26px;line-height:1}
+  .call b{display:block;font:800 1.1rem Archivo,sans-serif;margin-bottom:4px}
+  .call p{font-size:15px;line-height:1.5;color:#e4dde8}
+  .msg{max-width:560px;margin:0 auto;text-align:center;font-size:16.5px;line-height:1.55}
+  .msg b{display:block;font:800 1.4rem Archivo,sans-serif;margin-bottom:8px}
+  .msg .fields{margin-top:18px}
+  .ok{color:#2e7d32;font-weight:600;margin-top:10px;display:none}
+
+  /* ===== Confiance ===== */
+  .scarcity{max-width:640px;margin:22px auto 0;text-align:center;font-size:13.5px;color:var(--muted)}
+  .scarcity b{color:var(--accent-dark)}
+
+  /* ===== Sections ===== */
+  html{scroll-behavior:smooth}
+  .sec{max-width:900px;margin:80px auto 0;padding:0 6px}
+  .kicker{text-align:center;text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:700;color:var(--accent);margin-bottom:10px}
+  .sec h2,.final h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;text-align:center;margin-bottom:28px;line-height:1.15}
+  .sec h3{font:800 1.08rem/1.3 Archivo,sans-serif;margin-bottom:6px}
+  .sec p{font-size:15.5px;line-height:1.55;color:#3a343d}
+  .sec-cta{text-align:center;margin-top:28px}
+  a.btn{display:inline-block;text-decoration:none}
+  .video-wrap{margin-bottom:22px}
+  .video-label{text-align:center;font-weight:700;margin-bottom:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pain{background:#fff;padding:22px;border-left:4px solid var(--accent);border-radius:4px}
+  .pain p{font-size:16px;font-weight:600;color:var(--ink)}
+  .pain span{display:block;font:800 .9rem Archivo,sans-serif;color:var(--accent);margin-bottom:18px}
+  .how{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .how>div{background:#fff;border-radius:14px;padding:22px;position:relative;padding-left:72px}
+  .how b{position:absolute;left:20px;top:20px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font:900 1rem Archivo,sans-serif}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .compare .col{border-radius:14px;padding:24px}
+  .compare .bad{background:#fff;border:1px solid var(--line)}
+  .compare .good{background:var(--dark);color:#fff}
+  .compare .good h3{color:#fff}
+  .compare ul{list-style:none;margin-top:10px}
+  .compare li{display:flex;gap:10px;margin:10px 0;font-size:15px;line-height:1.4}
+  .compare .bad li:before{content:"✕";color:#9a929e;font-weight:900}
+  .compare .good li:before{content:"✓";color:#ff8b9f;font-weight:900}
+  .faq details{background:#fff;border-radius:12px;margin-bottom:10px;padding:0 20px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:16px;padding:18px 28px 18px 0;list-style:none;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";position:absolute;right:0;top:14px;font-size:24px;color:var(--accent);font-weight:400}
+  .faq details[open] summary:after{content:"−"}
+  .faq details p{padding:0 0 18px}
+  .final{max-width:900px;margin:60px auto 0;text-align:center;background:var(--dark);color:#fff;border-radius:20px;padding:44px 22px}
+  .final h2{color:#fff;margin-bottom:10px}
+  .final>p{color:#e4dde8;margin-bottom:22px}
+  .final .scarcity{color:#d2cbd7;margin-top:18px}
+  .final .scarcity b{color:#ff8b9f}
+  .video{position:relative;max-width:680px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .quote{background:#fff;border-top:4px solid var(--accent);padding:22px;border-radius:4px}
+  .quote p{font-size:16px;line-height:1.5}
+  .quote span{display:block;margin-top:12px;font-weight:700;font-size:14px;color:var(--muted)}
+
+  .bio{max-width:900px;margin:50px auto 0;display:flex;gap:18px;align-items:center;background:#fff;border-radius:16px;padding:22px}
+  .bio img{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover}
+  .bio p{font-size:15px;line-height:1.5;color:#3a343d}
+
+  footer{max-width:900px;margin:40px auto 0;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;padding:0 16px 40px}
+  footer a{color:var(--accent-dark)}
+
+  @media (max-width:700px){
+    .top{padding:18px 18px 100px}
+    .eyebrow{letter-spacing:.08em;font-size:.68rem}
+    .sim{padding:24px 16px 22px;margin-top:-70px}
+    .cards.c3{grid-template-columns:repeat(2,1fr)}
+    .card{min-height:80px;font-size:14.5px;padding:14px 8px}
+    .row2,.est,.quotes,.grid3,.how,.compare{grid-template-columns:1fr}
+    .sec{margin-top:60px}
+    #cards-niche{grid-template-columns:1fr}
+    #cards-niche .card{flex-direction:row;justify-content:flex-start;text-align:left;gap:14px;padding:12px 14px}
+    #cards-niche .card .icw{width:58px;height:58px}
+    #cards-niche .card .icw svg{width:40px;height:40px}
+    .btn{padding:13px 20px;font-size:15px}
+    .sp span{font-size:11px}
+    .bio{flex-direction:column;text-align:center}
+  }
+</style>
+<style>
+  .cards.list{grid-template-columns:repeat(2,1fr);max-width:680px}
+  .cards.list .card{min-height:0;padding:14px 16px;flex-direction:row;justify-content:flex-start;text-align:left;font-size:15px}
+  .proofgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  @media (max-width:700px){
+    .cards.list{grid-template-columns:1fr}
+    .proofgrid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#">Flux<span>.</span></a>
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="titre"></h1>
+    <p class="lead" id="lead"></p>
+    <ul class="trustline" id="trustline"></ul>
+  </div>
+</header>
+
+<main>
+  <div class="sim" id="quiz">
+    <div class="stepper">
+      <div class="bar" id="stepbar"></div>
+      <div class="sp"><b>1</b><span>Activité</span></div>
+      <div class="sp"><b>2</b><span>Situation</span></div>
+      <div class="sp"><b>3</b><span>Coordonnées</span></div>
+      <div class="sp"><b>4</b><span>Rappel</span></div>
+    </div>
+
+    <!-- Les questions sont créées par le script, ici -->
+    <div id="questions"></div>
+
+    <!-- Coordonnées -->
+    <div class="step" data-name="contact" data-stage="3">
+      <div class="q">Votre profil correspond&nbsp;!</div>
+      <p class="q-sub">Où puis-je vous joindre&nbsp;?</p>
+      <div class="fields">
+        <div class="row2">
+          <input class="text" id="prenom" placeholder="Prénom" autocomplete="given-name">
+          <input class="text" id="nom" placeholder="Nom" autocomplete="family-name">
+        </div>
+        <input class="text" id="entreprise" placeholder="Nom de l'entreprise" autocomplete="organization">
+        <div class="row2">
+          <input class="text" id="telephone" type="tel" placeholder="Téléphone" autocomplete="tel">
+          <input class="text" id="email" type="email" placeholder="E-mail professionnel" autocomplete="email">
+        </div>
+        <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="err" id="contact-err"></div>
+        <p class="privacy">🔒 En continuant, vous acceptez d'être recontacté par Flux au sujet de votre demande. <a id="privacy-link" href="#" target="_blank" rel="noopener">Politique de confidentialité</a></p>
+      </div>
+    </div>
+
+    <!-- Rappel -->
+    <div class="step" data-name="resultat" data-stage="4">
+      <div class="result">
+        <h2>Merci <span id="res-prenom"></span>, votre demande est bien arrivée</h2>
+        <div class="call">
+          <span class="ic">📞</span>
+          <div><b>Je vous appelle personnellement</b>
+          <p>Aujourd'hui, ou au plus tard le prochain jour ouvrable, au <span id="res-tel"></span>. <span id="res-suite"></span></p></div>
+        </div>
+        <div class="audit">
+          <h3>Votre Audit Croissance de 30 min : <s>490 CHF</s> offert</h3>
+          <ul id="audit-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disqualifié -->
+    <div class="step" data-name="disq" data-stage="2">
+      <div class="msg">
+        <b>Pas encore le bon moment</b>
+        <span id="disq-txt"></span>
+        <div class="fields" id="disq-form">
+          <input class="text" id="disq-email" type="email" placeholder="Votre e-mail (facultatif)" autocomplete="email">
+          <button type="button" class="btn btn-next" id="disq-btn" style="width:100%;margin:0">Recevoir des conseils pub</button>
+          <p class="privacy">1 e-mail par mois au maximum. Désinscription en un clic.</p>
+        </div>
+        <div class="ok" id="disq-ok">C'est noté, merci&nbsp;!</div>
+      </div>
+    </div>
+
+    <div class="actions" id="actions">
+      <button type="button" class="btn btn-back" id="prev">← Retour</button>
+      <button type="button" class="btn btn-next" id="next">Continuer →</button>
+    </div>
+    <p class="scarcity" id="scarcity"></p>
+  </div>
+
+  <!-- Preuves -->
+  <section class="sec" id="proof">
+    <h2 id="proof-titre"></h2>
+    <div class="video-wrap" id="proof-video" hidden>
+      <p class="video-label" id="proof-video-label"></p>
+      <div class="video"><iframe id="proof-iframe" title="Témoignage client" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+    <div class="quotes proofgrid" id="proof-quotes"></div>
+    <div class="sec-cta"><a href="#quiz" class="btn btn-next" data-cta></a></div>
+  </section>
+
+  <!-- Le problème -->
+  <section class="sec">
+    <h2>Ça vous parle&nbsp;?</h2>
+    <div class="grid3" id="pains"></div>
+  </section>
+
+  <!-- Comment je travaille -->
+  <section class="sec">
+    <h2>Comment je travaille</h2>
+    <div class="how" id="how"></div>
+  </section>
+
+  <!-- Comparaison -->
+  <section class="sec">
+    <h2 id="compare-titre"></h2>
+    <div class="compare">
+      <div class="col bad"><h3 id="compare-bad-titre"></h3><ul id="compare-bad"></ul></div>
+      <div class="col good"><h3>Avec Flux</h3><ul id="compare-good"></ul></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <h2>Les questions qu'on me pose souvent</h2>
+    <div class="faq" id="faq"></div>
+  </section>
+
+  <div class="bio">
+    <img id="photo" alt="Samy, Flux" hidden>
+    <p><b>Moi, c'est Samy, je suis à Morges.</b> Je m'occupe de vos pubs de A à Z et c'est avec moi que vous parlez à chaque fois. Si vous préférez, on peut aussi se voir.</p>
+  </div>
+
+  <section class="final">
+    <h2 id="final-titre"></h2>
+    <p id="final-txt"></p>
+    <a href="#quiz" class="btn btn-next" data-cta></a>
+    <p class="scarcity" id="final-rarete"></p>
+  </section>
+</main>
+
+<footer>
+  Flux · Acquisition de clients par la publicité digitale · Rue de Couvaloup 11, 1110 Morges · <a href="mailto:contact@fluxclients.ch">contact@fluxclients.ch</a><br>
+  <a id="privacy-link-2" href="#" target="_blank" rel="noopener">Politique de confidentialité</a> · Réponse sous 24h ouvrées.
+</footer>
+
+<script>
+(function(){
+  /* =====================================================================
+     RÉGLAGES — à adapter avant la mise en ligne
+     ===================================================================== */
+  const TUNNEL = 'batiment';              // 'batiment' ou 'pme'
+  const WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/f2l1FCKxg85m8WkBv1uR/webhook-trigger/397464fe-11ec-45f8-aed4-9e5b0ebe05f0';   // workflow GHL « Inbound Webhook »
+  const PRIVACY_URL = 'https://www.fluxclients.ch/confidentialite.html';
+  const PHOTO_URL = 'https://www.fluxclients.ch/Samy.jpeg';   // vide = pas de photo
+  const PIXEL_ID = '1625681889142535';      // doit être le même que dans l'en-tête de la page
+  const BUDGET_MIN = '1\'000 CHF';          // affiché aux disqualifiés « budget »
+
+  const CANTONS = ['Genève', 'Vaud', 'Fribourg', 'Valais', 'Neuchâtel', 'Jura / Jura bernois'];
+  const PUB = {
+    id: 'pub', q: 'Faites-vous déjà de la pub&nbsp;?', sub: 'Plusieurs choix possibles.', multi: true, stage: 1,
+    options: [
+      {l:'Oui, sur Facebook / Instagram', prio:'haute'},
+      {l:'Oui, sur Google', prio:'haute'},
+      {l:'J\'achète des demandes sur des plateformes de devis', prio:'haute'},
+      {l:'Pas encore', prio:'basse'}
+    ]
+  };
+  const PROBLEME = {
+    id: 'probleme', q: 'Quel est votre problème principal aujourd\'hui&nbsp;?', sub: '&nbsp;', list: true, stage: 2,
+    options: [{l:'Des leads pas qualifiés'}, {l:'Des leads qui ne deviennent pas des ventes'}, {l:'Mes résultats ont baissé ces derniers mois'}, {l:'Pas assez de leads'}, {l:'Je ne sais pas ce que ma pub rapporte'}]
+  };
+  const BUDGET = {
+    id: 'budget', q: 'Combien pouvez-vous investir en publicité chaque mois&nbsp;?', sub: 'Budget payé directement à Facebook et Instagram, hors honoraires.', stage: 2,
+    options: [{l:'Moins de 1\'000 CHF', disq:'budget'}, {l:'1\'000 à 3\'000 CHF'}, {l:'3\'000 à 6\'000 CHF'}, {l:'Plus de 6\'000 CHF'}]
+  };
+  // Preuves : laisser t vide pour masquer une carte
+  const PREUVES = {
+    video: {url:'https://www.youtube-nocookie.com/embed/zg6fyGuSwew?rel=0', label:'Un installateur solaire en Suisse romande qui travaille avec moi'},
+    peintre1: {t:'Un mandat de 6\'000 CHF signé, deux autres en discussion.', a:'Louis · peintre à Renens'},
+    peintre2: {t:'Une rénovation de façade d\'environ 9\'500 CHF, d\'autres projets en cours.', a:'Muhamadin · peintre'},
+    coach: {t:'', a:'Prénom · coach'},              // À REMPLIR avec le résultat de ton client coach
+    anglais: {t:'', a:'Prénom · professeur d\'anglais'} // À REMPLIR avec le résultat de ton client prof d'anglais
+  };
+
+  const TUNNELS = {
+    batiment: {
+      eyebrow: 'Entreprises du bâtiment · Suisse romande',
+      titre: 'Vos pubs vous ramènent des leads, mais <em>pas assez de chantiers</em>&nbsp;?',
+      lead: 'Je génère des demandes pré-qualifiées : des propriétaires avec un vrai projet à court terme, qui correspondent à vos critères et qui attendent votre appel.',
+      confiance: ['Basé à Morges, je travaille en Suisse romande', 'Spécialisé uniquement dans la génération de clients', 'Leads pré-qualifiés selon vos critères', '+300\'000 CHF générés pour un installateur solaire romand'],
+      questions: [
+        {id:'metier', q:'Quel est votre métier&nbsp;?', sub:'&nbsp;', list:true, stage:1, options:[
+          {l:'Fenêtres, portes, volets, stores'}, {l:'Solaire, PAC, ventilation, bornes, batteries'}, {l:'Chauffage, sanitaire'},
+          {l:'Électricité'}, {l:'Toiture, façade, ferblanterie'}, {l:'Menuiserie, charpente'}, {l:'Peinture, plâtrerie'},
+          {l:'Carrelage, sols'}, {l:'Cuisines, salles de bain'}, {l:'Rénovation, entreprise générale'},
+          {l:'Piscines, jardins, paysagisme'}, {l:'Autre métier du bâtiment'}]},
+        PUB,
+        PROBLEME,
+        {id:'volume', q:'Combien de chantiers réalisez-vous par mois&nbsp;?', sub:'Aujourd\'hui, toutes sources confondues.', stage:2, options:[
+          {l:'Moins de 3', disq:'volume'}, {l:'3 à 8'}, {l:'8 à 20'}, {l:'Plus de 20'}]},
+        BUDGET,
+        {id:'cantons', q:'Dans quels cantons intervenez-vous&nbsp;?', sub:'Plusieurs choix possibles.', multi:true, c3:true, stage:2, options: CANTONS.map(l => ({l}))}
+      ],
+      disqVolume: 'Mon système est pensé pour les entreprises qui réalisent au moins 3 chantiers par mois : c\'est le volume nécessaire pour que la pub soit rentable. Si votre activité évolue, revenez faire la demande.',
+      rarete: 'Je travaille avec <b>une seule entreprise par métier et par région</b>, pour que vos demandes restent exclusives.',
+      suite: 'Je regarde d\'abord vos pubs actuelles et si votre région est encore libre, puis on fixe ensemble le moment de votre audit.',
+      audit: ['Pourquoi vos leads actuels ne deviennent pas des chantiers', 'Ce que vos concurrents font en pub en ce moment', 'Le nombre de demandes que votre région peut générer', 'Un plan de campagne concret, que vous travailliez avec moi ou non'],
+      cta: 'Vérifier ma région →',
+      proofTitre: 'Ce qu\'en disent mes clients',
+      preuves: ['peintre1', 'peintre2'],
+      pains: [
+        'Vous recevez des leads, mais beaucoup ne répondent pas, ou ne sont que des curieux qui demandent un prix.',
+        'Vos résultats ont baissé ces derniers mois, et personne ne sait vous dire pourquoi.',
+        'Vous avez essayé une agence, ou vous gérez vos pubs vous-même, sans les chantiers espérés.'
+      ],
+      how: [
+        ['On se parle 30 minutes', 'Je regarde pourquoi vos pubs actuelles ne donnent pas assez de chantiers, ce que font vos concurrents et combien de chantiers vous pouvez prendre. Si la pub ne vaut pas le coup pour vous, je vous le dis.'],
+        ['Je prépare vos pubs', 'Vidéos, photos et textes pour les propriétaires qui préparent des travaux, diffusés sur Facebook et Instagram là où vous travaillez.'],
+        ['Je qualifie les demandes', 'Avant de vous arriver, chaque demande répond à des questions définies avec vous : propriétaire du logement, type de travaux, budget, délai.'],
+        ['Vous rappelez et vous signez', 'Vous me dites quelles demandes ont donné un chantier, et j\'ajuste les pubs en fonction.']
+      ],
+      compareTitre: 'Agence généraliste ou spécialiste',
+      compareBadTitre: 'Agence généraliste ou pub faite soi-même',
+      compareBad: ['Fait un peu de tout : site, réseaux, pub', 'Mesure les clics et les leads', 'Un formulaire que n\'importe qui remplit', 'Ne sait pas expliquer quand les résultats baissent'],
+      compareGood: ['Ne fait qu\'une chose : vous amener des clients', 'Mesure les ventes', 'Des leads pré-qualifiés selon vos critères', 'Explique ce qui se passe et ajuste'],
+      faq: [
+        ['Mes résultats ont baissé alors que je n\'ai rien changé, pourquoi&nbsp;?', 'Meta a beaucoup changé sa façon de diffuser les pubs : le ciblage compte moins, et c\'est surtout la pub elle-même, son message et son visuel, qui décide à qui elle est montrée. Des campagnes qui marchaient il y a un an peuvent s\'essouffler sans qu\'on comprenne pourquoi. Je regarde ça avec vous pendant l\'appel.'],
+        ['Comment savez-vous qu\'un lead est qualifié&nbsp;?', 'Avant de vous arriver, chaque demande répond à des questions définies avec vous : besoin, délai, budget, zone. Ceux qui ne correspondent pas à vos critères ne vous arrivent pas.'],
+        ['Je fais déjà de la pub, qu\'est-ce que vous feriez de différent&nbsp;?', 'Souvent, la pub parle à tout le monde et n\'importe qui peut remplir le formulaire. Je fais des pubs pour les propriétaires qui ont un vrai projet, je trie les demandes, et on regarde ensemble ce qui finit en chantier.'],
+        ['Les demandes sont partagées avec d\'autres entreprises&nbsp;?', 'Non, elles sont à vous. Et je ne prends qu\'une entreprise par métier et par région, donc vous n\'êtes jamais en concurrence avec un autre de mes clients.'],
+        ['Combien ça coûte&nbsp;?', 'Il y a le budget pub, que vous payez directement à Facebook, et mes honoraires. On en parle pendant l\'appel, ça dépend de votre région et de ce que vous visez. L\'appel est gratuit.'],
+        ['Je n\'ai pas le temps de m\'en occuper.', 'Vous n\'avez rien à faire à part valider les pubs avant qu\'elles partent, et me dire quelles demandes ont donné un chantier.'],
+        ['En combien de temps j\'ai des demandes&nbsp;?', 'Les premières arrivent en général peu après le lancement. Il faut ensuite quelques semaines pour que les pubs coûtent moins cher par client.'],
+        ['Je suis déjà plein en ce moment.', 'Tant mieux. C\'est le bon moment pour préparer les mois plus calmes et pouvoir choisir vos chantiers.']
+      ],
+      finalTitre: 'Des leads pré-qualifiés qui deviennent des chantiers',
+      finalTxt: 'Répondez à quelques questions, je regarde vos pubs actuelles et je vous rappelle.'
+    },
+
+    pme: {
+      eyebrow: 'PME de Suisse romande',
+      titre: 'Vos pubs vous ramènent des leads, mais <em>pas assez de clients</em>&nbsp;?',
+      lead: 'Je génère des demandes pré-qualifiées : de vrais prospects avec un besoin à court terme, qui correspondent à vos critères et qui attendent votre appel.',
+      confiance: ['Basé à Morges, je travaille en Suisse romande', 'Spécialisé uniquement dans la génération de clients', 'Leads pré-qualifiés selon vos critères', '+300\'000 CHF générés pour un installateur solaire romand'],
+      questions: [
+        {id:'secteur', q:'Quel est votre secteur&nbsp;?', sub:'&nbsp;', list:true, stage:1, options:[
+          {l:'Bâtiment et énergie'}, {l:'Santé et esthétique'}, {l:'Immobilier'}, {l:'Finance, assurance, fiduciaire'},
+          {l:'Formation, cours, écoles'}, {l:'Coaching et accompagnement'}, {l:'Services aux entreprises'}, {l:'Autre'}]},
+        PUB,
+        PROBLEME,
+        {id:'valeur_client', q:'Combien vous rapporte un nouveau client, en moyenne&nbsp;?', sub:'Une estimation suffit.', stage:2, options:[
+          {l:'Moins de 1\'000 CHF'}, {l:'1\'000 à 5\'000 CHF'}, {l:'5\'000 à 20\'000 CHF'}, {l:'Plus de 20\'000 CHF'}]},
+        {id:'taille', q:'Combien de personnes travaillent dans votre entreprise&nbsp;?', sub:'&nbsp;', stage:2, options:[
+          {l:'Je suis seul(e)'}, {l:'2 à 4'}, {l:'5 à 14'}, {l:'15 et plus'}]},
+        BUDGET
+      ],
+      disqVolume: '',
+      rarete: 'Je travaille avec <b>un nombre limité d\'entreprises par secteur et par région</b>, pour que vos demandes restent exclusives.',
+      suite: 'Je regarde d\'abord vos pubs actuelles, puis on fixe ensemble le moment de votre audit.',
+      audit: ['Pourquoi vos leads actuels ne deviennent pas des ventes', 'Ce que vos concurrents font en pub en ce moment', 'Le coût par client réaliste dans votre secteur', 'Un plan de campagne concret, que vous travailliez avec moi ou non'],
+      cta: 'Faire ma demande →',
+      proofTitre: 'Ce qu\'en disent mes clients',
+      preuves: ['peintre1', 'peintre2', 'coach', 'anglais'],
+      pains: [
+        'Vous recevez des leads, mais beaucoup ne répondent pas, ou ne sont que des curieux qui demandent un prix.',
+        'Vos résultats ont baissé ces derniers mois, et personne ne sait vous dire pourquoi.',
+        'Vous avez essayé une agence, ou vous gérez vos pubs vous-même, sans les clients espérés.'
+      ],
+      how: [
+        ['On se parle 30 minutes', 'Je regarde pourquoi vos pubs actuelles ne donnent pas assez de clients, ce que font vos concurrents et combien de nouveaux clients vous pouvez prendre. Si la pub ne vaut pas le coup pour vous, je vous le dis.'],
+        ['Je prépare vos pubs', 'Vidéos, photos et textes écrits pour vos clients, diffusés sur Facebook et Instagram en Suisse romande.'],
+        ['Je qualifie les demandes', 'Avant de vous arriver, chaque demande répond à des questions définies avec vous : besoin, délai, budget, zone. Les curieux ne passent pas.'],
+        ['Vous rappelez et vous signez', 'Vous me dites quelles demandes sont devenues des clients, et j\'ajuste les pubs en fonction.']
+      ],
+      compareTitre: 'Agence généraliste ou spécialiste',
+      compareBadTitre: 'Agence généraliste ou pub faite soi-même',
+      compareBad: ['Fait un peu de tout : site, réseaux, pub', 'Mesure les clics et les leads', 'Un formulaire que n\'importe qui remplit', 'Ne sait pas expliquer quand les résultats baissent'],
+      compareGood: ['Ne fait qu\'une chose : vous amener des clients', 'Mesure les ventes', 'Des leads pré-qualifiés selon vos critères', 'Explique ce qui se passe et ajuste'],
+      faq: [
+        ['Mes résultats ont baissé alors que je n\'ai rien changé, pourquoi&nbsp;?', 'Meta a beaucoup changé sa façon de diffuser les pubs : le ciblage compte moins, et c\'est surtout la pub elle-même, son message et son visuel, qui décide à qui elle est montrée. Des campagnes qui marchaient il y a un an peuvent s\'essouffler sans qu\'on comprenne pourquoi. Je regarde ça avec vous pendant l\'appel.'],
+        ['Comment savez-vous qu\'un lead est qualifié&nbsp;?', 'Avant de vous arriver, chaque demande répond à des questions définies avec vous : besoin, délai, budget, zone. Ceux qui ne correspondent pas à vos critères ne vous arrivent pas.'],
+        ['Je fais déjà de la pub, qu\'est-ce que vous feriez de différent&nbsp;?', 'Souvent, la pub parle à tout le monde et n\'importe qui peut remplir le formulaire. Je fais des pubs pour vos clients, je trie les demandes, et on regarde ensemble ce qui devient vraiment un client.'],
+        ['Les demandes sont partagées avec d\'autres entreprises&nbsp;?', 'Non, elles sont à vous. Et je limite le nombre de clients par secteur et par région, pour ne jamais mettre deux de mes clients en concurrence.'],
+        ['Combien ça coûte&nbsp;?', 'Il y a le budget pub, que vous payez directement à Facebook, et mes honoraires. On en parle pendant l\'appel, ça dépend de votre secteur et de ce que vous visez. L\'appel est gratuit.'],
+        ['Je n\'ai pas le temps de m\'en occuper.', 'Vous n\'avez rien à faire à part valider les pubs avant qu\'elles partent, et me dire quelles demandes sont devenues des clients.'],
+        ['En combien de temps j\'ai des demandes&nbsp;?', 'Les premières arrivent en général peu après le lancement. Il faut ensuite quelques semaines pour que les pubs coûtent moins cher par client.'],
+        ['Mon secteur peut-il marcher avec la pub Facebook&nbsp;?', 'C\'est justement ce qu\'on vérifie pendant l\'appel. Si ce n\'est pas le cas pour votre activité, je vous le dis.']
+      ],
+      finalTitre: 'Des leads pré-qualifiés qui deviennent des clients',
+      finalTxt: 'Répondez à quelques questions, je regarde vos pubs actuelles et je vous rappelle.'
+    }
+  };
+  /* ===================================================================== */
+
+  const C = TUNNELS[TUNNEL];
+  const $ = id => document.getElementById(id);
+  const pageLoad = Date.now();
+  const track = (type, name, p, o) => { if (typeof fbq === 'function') fbq(type, name, p || {}, o || {}); };
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  // ---------- Textes ----------
+  $('eyebrow').textContent = C.eyebrow;
+  $('titre').innerHTML = C.titre;
+  $('lead').innerHTML = C.lead;
+  C.confiance.forEach(t => $('trustline').appendChild(el('li', '', t)));
+  $('scarcity').innerHTML = C.rarete;
+  $('final-rarete').innerHTML = C.rarete;
+  $('res-suite').textContent = C.suite;
+  C.audit.forEach(t => $('audit-list').appendChild(el('li', '', t)));
+  document.querySelectorAll('[data-cta]').forEach(a => a.textContent = C.cta);
+  $('privacy-link').href = $('privacy-link-2').href = PRIVACY_URL;
+  if (PHOTO_URL) { $('photo').src = PHOTO_URL; $('photo').hidden = false; }
+
+  // Sections
+  $('proof-titre').textContent = C.proofTitre;
+  if (PREUVES.video.url) {
+    $('proof-video').hidden = false;
+    $('proof-video-label').textContent = PREUVES.video.label;
+    $('proof-iframe').src = PREUVES.video.url;
+  }
+  C.preuves.map(k => PREUVES[k]).filter(p => p && p.t).forEach(p => {
+    const q = el('div', 'quote'); q.append(el('p', '', '« ' + p.t + ' »'), el('span', '', p.a)); $('proof-quotes').appendChild(q);
+  });
+  C.pains.forEach(t => { const d = el('div', 'pain'); d.appendChild(el('p', '', t)); $('pains').appendChild(d); });
+  C.how.forEach(([t, p], k) => { const d = el('div'); d.append(el('b', '', String(k + 1)), el('h3', '', t), el('p', '', p)); $('how').appendChild(d); });
+  $('compare-titre').textContent = C.compareTitre;
+  $('compare-bad-titre').textContent = C.compareBadTitre;
+  C.compareBad.forEach(t => $('compare-bad').appendChild(el('li', '', t)));
+  C.compareGood.forEach(t => $('compare-good').appendChild(el('li', '', t)));
+  C.faq.forEach(([q, r]) => { const d = el('details'); const s = el('summary'); s.innerHTML = q; d.append(s, el('p', '', r)); $('faq').appendChild(d); });
+  $('final-titre').textContent = C.finalTitre;
+  $('final-txt').textContent = C.finalTxt;
+
+  // ---------- Questions ----------
+  const qBox = $('questions');
+  C.questions.forEach(Q => {
+    const st = el('div', 'step'); st.dataset.name = Q.id; st.dataset.stage = Q.stage;
+    const t = el('div', 'q'); t.innerHTML = Q.q;
+    const sub = el('p', 'q-sub'); sub.innerHTML = Q.sub || '&nbsp;';
+    const box = el('div', 'cards' + (Q.list ? ' list' : '') + (Q.c3 ? ' c3' : ''));
+    box.dataset.group = Q.id; if (Q.multi) box.dataset.multi = '1';
+    Q.options.forEach((o, k) => { const c = el('div', 'card', o.l); c.dataset.k = k; c.dataset.value = o.l; box.appendChild(c); });
+    st.append(t, sub, box);
+    if (Q.multi) { const e = el('div', 'err', 'Choisissez au moins une réponse.'); e.id = 'err-' + Q.id; st.appendChild(e); }
+    else st.appendChild(el('div', 'hint', 'Cliquez sur votre choix'));
+    qBox.appendChild(st);
+  });
+
+  // ---------- Paramètres de campagne (gardés pendant la visite) ----------
+  const UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','campaign_id','adset_id','ad_id','placement','fbclid'];
+  const utm = {}, params = new URLSearchParams(location.search);
+  UTM_KEYS.forEach(k => {
+    let v = params.get(k);
+    if (v) { try { sessionStorage.setItem(k, v); } catch(e){} } else { try { v = sessionStorage.getItem(k); } catch(e){} }
+    utm[k] = v || '';
+  });
+
+  // ---------- Navigation ----------
+  const steps = [...document.querySelectorAll('.step')];
+  const idx = n => steps.findIndex(s => s.dataset.name === n);
+  const Qof = name => C.questions.find(q => q.id === name);
+  const data = {};
+  let i = 0, started = false, history = [];
+
+  function show(n, back){
+    if (!back && n !== i) history.push(i);
+    steps.forEach((s, k) => s.classList.toggle('active', k === n)); i = n;
+    const name = steps[n].dataset.name, stage = +steps[n].dataset.stage, Q = Qof(name);
+    const fin = name === 'resultat' || name === 'disq';
+    $('actions').style.display = fin ? 'none' : 'flex';
+    $('prev').hidden = history.length === 0;
+    $('next').hidden = !!Q && !Q.multi;
+    $('next').textContent = name === 'contact' ? 'Envoyer ma demande →' : 'Continuer →';
+    $('scarcity').style.display = fin ? 'none' : 'block';
+    document.querySelectorAll('.sp').forEach((sp, k) => {
+      sp.classList.toggle('done', k + 1 < stage || name === 'resultat');
+      sp.classList.toggle('on', k + 1 === stage && name !== 'resultat');
+    });
+    $('stepbar').style.width = ((Math.min(stage, 4) - 1) / 3 * 76) + '%';
+    if (history.length) $('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function nextStep(){ show(i + 1); }
+
+  function disqualify(reason){
+    data.raison = reason;
+    $('disq-txt').textContent = reason === 'volume' ? C.disqVolume
+      : 'Je travaille avec des entreprises qui peuvent investir au moins ' + BUDGET_MIN + ' par mois en publicité : en dessous, les pubs n\'ont pas assez de données pour bien fonctionner. Si votre budget évolue, revenez faire la demande.';
+    track('trackCustom', 'QuizDisqualifie', { raison: reason, tunnel: TUNNEL });
+    setTimeout(() => show(idx('disq')), 220);
+  }
+
+  // Clics sur les cartes
+  qBox.addEventListener('click', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    const box = c.parentElement, Q = Qof(box.dataset.group), k = +c.dataset.k;
+    if (!started) { started = true; track('trackCustom', 'QuizStart', { tunnel: TUNNEL }); }
+    if (Q.multi) {
+      // « Pas encore » exclut les autres réponses
+      const exclusive = Q.id === 'pub' && Q.options[k].prio === 'basse';
+      box.querySelectorAll('.card').forEach(x => {
+        const xk = +x.dataset.k;
+        if (x === c) x.classList.toggle('sel');
+        else if (exclusive || (Q.id === 'pub' && Q.options[xk].prio === 'basse')) x.classList.remove('sel');
+      });
+      const err = $('err-' + Q.id); if (err) err.style.display = 'none';
+      return;
+    }
+    box.querySelectorAll('.card').forEach(x => x.classList.toggle('sel', x === c));
+    data[Q.id] = c.dataset.value;
+    track('trackCustom', 'QuizEtape', { etape: i + 1, question: Q.id });
+    if (Q.options[k].disq) return disqualify(Q.options[k].disq);
+    setTimeout(nextStep, 220);
+  });
+
+  // ---------- Validation des coordonnées ----------
+  const REGEX_NOM = /^[A-Za-zÀ-ÿĀ-žʼ'’ -]{2,60}$/;
+  const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const JETABLES = ['mailinator.com','yopmail.com','guerrillamail.com','tempmail.com'];
+  function nettoyerTel(t){
+    t = t.replace(/[\s.\-()\/]/g, '');
+    if (t.startsWith('+41')) t = '0' + t.slice(3); else if (t.startsWith('0041')) t = '0' + t.slice(4);
+    if (/^\d{9}$/.test(t)) t = '0' + t;
+    return t;
+  }
+  function validerContact(){
+    const prenom = $('prenom').value.trim(), nom = $('nom').value.trim(), entreprise = $('entreprise').value.trim();
+    const tel = nettoyerTel($('telephone').value.trim()), email = $('email').value.trim();
+    let msg = '';
+    if (!prenom || !nom || !entreprise || !tel || !email) msg = 'Merci de remplir tous les champs.';
+    else if (!REGEX_NOM.test(prenom) || !REGEX_NOM.test(nom)) msg = 'Merci de saisir un prénom et un nom valides.';
+    else if (!/^0\d{9}$/.test(tel)) msg = 'Merci de vérifier votre numéro (ex : 079 123 45 67).';
+    else if (!REGEX_EMAIL.test(email)) msg = 'Merci de saisir une adresse e-mail valide.';
+    else if (JETABLES.includes(email.split('@')[1].toLowerCase())) msg = 'Merci de saisir une adresse e-mail valide.';
+    $('contact-err').textContent = msg; $('contact-err').style.display = msg ? 'block' : 'none';
+    if (msg) return false;
+    Object.assign(data, { prenom, nom, entreprise, telephone: tel, email });
+    return true;
+  }
+
+  // ---------- Envoi au CRM ----------
+  function tagSource(){
+    if (utm.utm_source || utm.utm_campaign) {
+      const src = /^(fb|facebook|ig|instagram|meta)$/i.test(utm.utm_source) ? 'Facebook' : (utm.utm_source || 'Inconnu');
+      return [src, utm.utm_campaign, utm.utm_term, utm.utm_content].filter(Boolean).join(' | ');
+    }
+    return utm.fbclid ? 'Facebook (sans paramètres)' : 'Direct / inconnu';
+  }
+  async function envoyer(extra){
+    let date;
+    try { date = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Zurich' }); } catch(e) { date = new Date().toISOString(); }
+    const payload = { tunnel: TUNNEL };
+    C.questions.forEach(Q => payload[Q.id] = data[Q.id] || '');
+    Object.assign(payload, {
+      priorite: data.priorite || '',
+      first_name: data.prenom || '', last_name: data.nom || '', company_name: data.entreprise || '',
+      phone: data.telephone ? '+41' + data.telephone.slice(1) : '', email: data.email || '',
+      tags: ['flux-' + TUNNEL, data.qualifieTag || 'lead qualifié', data.priorite ? 'priorité ' + data.priorite : ''].filter(Boolean).join(', '),
+      source: 'flux-' + TUNNEL, page: location.origin + location.pathname, date, tag: tagSource()
+    }, extra);
+    UTM_KEYS.forEach(k => payload[k] = utm[k]);
+    try {
+      await fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(payload).toString(), keepalive: true });
+    } catch(e) { console.error('Envoi du lead impossible :', e); }
+  }
+
+  // ---------- Boutons ----------
+  $('next').onclick = async () => {
+    const name = steps[i].dataset.name, Q = Qof(name);
+    if (Q && Q.multi) {
+      const sel = [...steps[i].querySelectorAll('.card.sel')];
+      if (!sel.length) { $('err-' + Q.id).style.display = 'block'; return; }
+      data[Q.id] = sel.map(c => c.dataset.value).join(', ');
+      if (Q.id === 'pub') data.priorite = sel.some(c => Q.options[+c.dataset.k].prio === 'haute') ? 'haute' : 'basse';
+      track('trackCustom', 'QuizEtape', { etape: i + 1, question: Q.id });
+      nextStep(); return;
+    }
+    if (name === 'contact') {
+      if (!validerContact()) return;
+      if ($('website').value || Date.now() - pageLoad < 5000) return;   // anti-robot
+      $('next').disabled = true; $('next').textContent = 'Un instant…';
+      data.eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      await envoyer({ qualifie: 'oui', statut: 'Lead qualifié', event_id: data.eventId });
+      // Correspondance avancée : le pixel chiffre ces données avant de les envoyer à Meta
+      if (typeof fbq === 'function') fbq('init', PIXEL_ID, {
+        em: data.email.toLowerCase(), ph: '41' + data.telephone.slice(1),
+        fn: data.prenom.toLowerCase(), ln: data.nom.toLowerCase(), country: 'ch'
+      });
+      track('track', 'Lead', { content_name: 'flux-' + TUNNEL, priorite: data.priorite || '' }, { eventID: data.eventId });
+      $('next').disabled = false;
+      $('res-prenom').textContent = data.prenom;
+      $('res-tel').textContent = data.telephone.replace(/^(\d{3})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3 $4');
+      show(idx('resultat'));
+      return;
+    }
+    nextStep();
+  };
+  $('prev').onclick = () => { if (history.length) show(history.pop(), true); };
+
+  // Disqualifiés : e-mail facultatif, sans événement Lead
+  $('disq-btn').onclick = async () => {
+    const email = $('disq-email').value.trim();
+    if (!REGEX_EMAIL.test(email)) { $('disq-email').focus(); return; }
+    data.email = email; data.qualifieTag = 'disqualifié';
+    await envoyer({ qualifie: 'non', statut: 'Disqualifié (' + data.raison + ')' });
+    $('disq-form').style.display = 'none'; $('disq-ok').style.display = 'block';
+  };
+
+  document.querySelectorAll('.text').forEach(inp => inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && inp.id !== 'disq-email') { e.preventDefault(); $('next').click(); }
+  }));
+  show(0);
+})();
+</script>
+</body>
+</html>
