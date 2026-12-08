@@ -200,6 +200,13 @@ fbq('init','1625681889142535');fbq('track','PageView');
   @media (max-width:700px){
     .cards.list{grid-template-columns:1fr}
     .proofgrid{grid-template-columns:1fr}
+    /* Mobile : la 1re question doit être visible sans défiler */
+    .top{padding-bottom:84px}
+    .top h1{font-size:26px;line-height:1.15}
+    .top .lead{font-size:15px;line-height:1.45;margin-top:10px}
+    .trustline{margin-top:12px}
+    .trustline li:nth-child(n+2){display:none}
+    .sim .stepper{margin-bottom:14px}
   }
 </style>
 </head>
@@ -258,7 +265,7 @@ fbq('init','1625681889142535');fbq('track','PageView');
           <p>Aujourd'hui, ou au plus tard le prochain jour ouvrable, au <span id="res-tel"></span>. <span id="res-suite"></span></p></div>
         </div>
         <div class="audit">
-          <h3>Votre Audit Croissance de 30 min : <s>490 CHF</s> offert</h3>
+          <h3>Votre Audit de 45 min : <s>490 CHF</s> offert</h3>
           <ul id="audit-list"></ul>
         </div>
       </div>
@@ -413,7 +420,7 @@ fbq('init','1625681889142535');fbq('track','PageView');
         'Vous avez essayé une agence, ou vous gérez vos pubs vous-même, sans les chantiers espérés.'
       ],
       how: [
-        ['On se parle 30 minutes', 'Je regarde pourquoi vos pubs actuelles ne donnent pas assez de chantiers, ce que font vos concurrents et combien de chantiers vous pouvez prendre. Si la pub ne vaut pas le coup pour vous, je vous le dis.'],
+        ['On se parle 45 minutes', 'Je regarde pourquoi vos pubs actuelles ne donnent pas assez de chantiers, ce que font vos concurrents et combien de chantiers vous pouvez prendre. Si la pub ne vaut pas le coup pour vous, je vous le dis.'],
         ['Je prépare vos pubs', 'Vidéos, photos et textes pour les propriétaires qui préparent des travaux, diffusés sur Facebook et Instagram là où vous travaillez.'],
         ['Je qualifie les demandes', 'Avant de vous arriver, chaque demande répond à des questions définies avec vous : propriétaire du logement, type de travaux, budget, délai.'],
         ['Vous rappelez et vous signez', 'Vous me dites quelles demandes ont donné un chantier, et j\'ajuste les pubs en fonction.']
@@ -466,7 +473,7 @@ fbq('init','1625681889142535');fbq('track','PageView');
         'Vous avez essayé une agence, ou vous gérez vos pubs vous-même, sans les clients espérés.'
       ],
       how: [
-        ['On se parle 30 minutes', 'Je regarde pourquoi vos pubs actuelles ne donnent pas assez de clients, ce que font vos concurrents et combien de nouveaux clients vous pouvez prendre. Si la pub ne vaut pas le coup pour vous, je vous le dis.'],
+        ['On se parle 45 minutes', 'Je regarde pourquoi vos pubs actuelles ne donnent pas assez de clients, ce que font vos concurrents et combien de nouveaux clients vous pouvez prendre. Si la pub ne vaut pas le coup pour vous, je vous le dis.'],
         ['Je prépare vos pubs', 'Vidéos, photos et textes écrits pour vos clients, diffusés sur Facebook et Instagram en Suisse romande.'],
         ['Je qualifie les demandes', 'Avant de vous arriver, chaque demande répond à des questions définies avec vous : besoin, délai, budget, zone. Les curieux ne passent pas.'],
         ['Vous rappelez et vous signez', 'Vous me dites quelles demandes sont devenues des clients, et j\'ajuste les pubs en fonction.']
