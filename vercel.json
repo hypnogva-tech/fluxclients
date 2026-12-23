@@ -5,6 +5,7 @@
     { "source": "/bienvenue", "destination": "/bienvenue.html" },
     { "source": "/courtier", "destination": "/courtier.html" },
     { "source": "/merci", "destination": "/merci.html" },
-    { "source": "/video", "destination": "/video.html" }
+    { "source": "/video", "destination": "/video.html" },
+    { "source": "/trouver-des-chantiers-suisse-romande", "destination": "/trouver-des-chantiers-suisse-romande.html" }
   ]
 }
